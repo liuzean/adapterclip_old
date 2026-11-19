@@ -44,7 +44,10 @@ INITIALIZATIONS={
         frozen='CLIP and independent historical output donors',
         head_initialization='fresh',cra_initialization='fresh_zero_gated_seed10'),
 }
-NEW_FILES=('pqa_training_routes_utils.py', 'pqa_training_routes_model.py', 'pqa_training_routes_train.py', 'pqa_training_routes_test.py', 'train_pqa_head_no_cra.py', 'test_pqa_head_no_cra.py')
+NEW_FILES=('pqa_training_routes_utils.py','pqa_training_routes_model.py',
+    'pqa_training_routes_train.py','pqa_training_routes_test.py','pqa_training_routes_workflow.py',
+    'train_pqa_head_no_cra.py','test_pqa_head_no_cra.py',
+    'train_five_adapters_scratch.py','test_five_adapters_scratch.py','run_pqa_training_comparisons.py')
 ROUND_FILES=('experiment_config.json','references.csv','sample_manifest.csv','metrics_combined.csv',
     'common_metrics.csv','common_evaluation.json','image_scores.csv','history_checks.csv',
     'score_checks.csv','deltas.csv','common_deltas.csv')
