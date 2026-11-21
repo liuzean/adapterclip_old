@@ -1,0 +1,656 @@
+{
+  "date": "2026-11-21",
+  "experiment": "Q scoring-component diagnostic supplement",
+  "unchanged_Q_outputs": true,
+  "parity": {
+    "complete": true,
+    "jobs": 6,
+    "queries": 2610,
+    "max_metric_delta_pp": 0.0,
+    "within_inference_Q_P_maps_identical": true,
+    "historical_Q_scores_matched": true,
+    "historical_six_metrics_matched": true,
+    "historical_full_pixel_arrays_compared": false,
+    "training_started": false,
+    "parameter_search": false,
+    "FPR_FNR_used_for_retention": false
+  },
+  "completed_conditions": [
+    "BTAD/1",
+    "BTAD/2",
+    "BTAD/4",
+    "part_glass/1",
+    "part_glass/2",
+    "part_glass/4"
+  ],
+  "component_AUROC_table": [
+    [
+      "BTAD",
+      1,
+      "92.716",
+      "94.316",
+      "94.531",
+      "94.651"
+    ],
+    [
+      "BTAD",
+      2,
+      "92.852",
+      "93.658",
+      "94.029",
+      "94.523"
+    ],
+    [
+      "BTAD",
+      4,
+      "92.835",
+      "94.538",
+      "94.799",
+      "94.825"
+    ],
+    [
+      "part_glass",
+      1,
+      "84.034",
+      "89.103",
+      "88.690",
+      "88.069"
+    ],
+    [
+      "part_glass",
+      2,
+      "81.931",
+      "85.931",
+      "85.448",
+      "85.241"
+    ],
+    [
+      "part_glass",
+      4,
+      "83.069",
+      "85.276",
+      "85.310",
+      "84.931"
+    ]
+  ],
+  "miss_AUROC_table": [
+    [
+      1,
+      "18.000",
+      "67.000",
+      "77.429",
+      "75.286"
+    ],
+    [
+      2,
+      "13.214",
+      "62.714",
+      "70.857",
+      "69.429"
+    ],
+    [
+      4,
+      "15.357",
+      "65.000",
+      "69.500",
+      "68.786"
+    ]
+  ],
+  "Q_common_six_metrics_table": [
+    [
+      "BTAD",
+      1,
+      "94.651",
+      "96.251",
+      "92.436",
+      "97.010",
+      "63.537",
+      "61.101"
+    ],
+    [
+      "BTAD",
+      2,
+      "94.523",
+      "96.001",
+      "91.684",
+      "96.989",
+      "63.133",
+      "60.820"
+    ],
+    [
+      "BTAD",
+      4,
+      "94.825",
+      "96.933",
+      "92.945",
+      "96.939",
+      "63.891",
+      "61.396"
+    ],
+    [
+      "part_glass",
+      1,
+      "88.069",
+      "85.946",
+      "86.275",
+      "99.846",
+      "49.031",
+      "49.243"
+    ],
+    [
+      "part_glass",
+      2,
+      "85.241",
+      "82.063",
+      "84.000",
+      "99.845",
+      "47.775",
+      "47.578"
+    ],
+    [
+      "part_glass",
+      4,
+      "84.931",
+      "82.882",
+      "84.000",
+      "99.830",
+      "47.673",
+      "47.545"
+    ]
+  ],
+  "offline_single_no_PQA_global": [
+    {
+      "Dataset": "BTAD",
+      "Shot": 1,
+      "I-AUROC": -0.23610696311043947,
+      "I-AP": 0.2308288552628568,
+      "I-F1max": -0.18240694673011149,
+      "SixMetricAverageIfPixelsUnchanged": -0.03128084242961569,
+      "ExploratoryOfflineOnly": true
+    },
+    {
+      "Dataset": "BTAD",
+      "Shot": 2,
+      "I-AUROC": -0.19841941422329987,
+      "I-AP": 0.30014393906725917,
+      "I-F1max": 0.5907004968331601,
+      "SixMetricAverageIfPixelsUnchanged": 0.1154041702795199,
+      "ExploratoryOfflineOnly": true
+    },
+    {
+      "Dataset": "BTAD",
+      "Shot": 4,
+      "I-AUROC": -0.15666682468574322,
+      "I-AP": 0.025292855463675323,
+      "I-F1max": 0.01898543376154767,
+      "SixMetricAverageIfPixelsUnchanged": -0.018731422576753372,
+      "ExploratoryOfflineOnly": true
+    },
+    {
+      "Dataset": "part_glass",
+      "Shot": 1,
+      "I-AUROC": 1.6206896551723986,
+      "I-AP": 1.2846582845163965,
+      "I-F1max": 0.0,
+      "SixMetricAverageIfPixelsUnchanged": 0.4842246566147992,
+      "ExploratoryOfflineOnly": true
+    },
+    {
+      "Dataset": "part_glass",
+      "Shot": 2,
+      "I-AUROC": 2.7586206896551744,
+      "I-AP": 2.3934910065063093,
+      "I-F1max": 0.0,
+      "SixMetricAverageIfPixelsUnchanged": 0.8586852826935806,
+      "ExploratoryOfflineOnly": true
+    },
+    {
+      "Dataset": "part_glass",
+      "Shot": 4,
+      "I-AUROC": 1.8965517241379075,
+      "I-AP": 1.9366350017808287,
+      "I-F1max": 0.0,
+      "SixMetricAverageIfPixelsUnchanged": 0.6388644543197893,
+      "ExploratoryOfflineOnly": true
+    }
+  ],
+  "part_glass_mask_sizes": [
+    {
+      "ImagePath": "2.5D-glass_part/test/dusty/074.png",
+      "Subtype": "dusty",
+      "RawPixels": 471,
+      "Pixels518": 113,
+      "MaskSHA256": "e88a94961a51f5b1149fdf78fa2031fd60ec0f20015cb3b6fe758de187d8a2c5"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/dusty/075.png",
+      "Subtype": "dusty",
+      "RawPixels": 1111,
+      "Pixels518": 277,
+      "MaskSHA256": "29e355e5ceaade2ca85eabc202f276128d99680b761b2f849f1954c35fd7c40f"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/dusty/076.png",
+      "Subtype": "dusty",
+      "RawPixels": 276,
+      "Pixels518": 64,
+      "MaskSHA256": "e37f8f029d7441734e0d6f607d3692cd24d041244a8b8b34d0bd9376e42e7dbf"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/dusty/077.png",
+      "Subtype": "dusty",
+      "RawPixels": 5537,
+      "Pixels518": 1415,
+      "MaskSHA256": "cd434a95f2a844236dbabd640d4bba49636c0a5a0a72e35a39727c0e10543e41"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/dusty/078.png",
+      "Subtype": "dusty",
+      "RawPixels": 3612,
+      "Pixels518": 916,
+      "MaskSHA256": "1cca41c457747885225a3b7f64654a54837c3cd6a188c19d02cb84ab2b4743e6"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/dusty/079.png",
+      "Subtype": "dusty",
+      "RawPixels": 1189,
+      "Pixels518": 298,
+      "MaskSHA256": "bce699f16c73ee0ba3198176996f39fba4f2c93c2577572607a1679c116180a7"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/dusty/080.png",
+      "Subtype": "dusty",
+      "RawPixels": 3617,
+      "Pixels518": 914,
+      "MaskSHA256": "53393548950644372b096e83830acbcf1faf85474acd9fe6b95460b91d26325e"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/dusty/081.png",
+      "Subtype": "dusty",
+      "RawPixels": 1157,
+      "Pixels518": 294,
+      "MaskSHA256": "f34f326b1a9d6f3e53431788fc8a2bad9487f57326f4e29bec21cab4ebd1107e"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/dusty/082.png",
+      "Subtype": "dusty",
+      "RawPixels": 600,
+      "Pixels518": 146,
+      "MaskSHA256": "944d351e606d67980e54f29bc3060b67e9f6da507eefa6bda1d360bcf9110140"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/dusty/083.png",
+      "Subtype": "dusty",
+      "RawPixels": 265,
+      "Pixels518": 64,
+      "MaskSHA256": "995e9dbc95fcb2ba7d490f5aab49c3fb7c63de77d880a2f09b0ce2c2f5505c82"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/dusty/084.png",
+      "Subtype": "dusty",
+      "RawPixels": 450,
+      "Pixels518": 106,
+      "MaskSHA256": "3eb5461d265bb9480eb26dff516c4a170e8091ac9677d1774ab95cc350b50036"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/dusty/085.png",
+      "Subtype": "dusty",
+      "RawPixels": 208,
+      "Pixels518": 45,
+      "MaskSHA256": "d61d68a46cbe6c28a0e3c7ddae80b1708fe49af09e56a26480a837fa505aa4e4"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/dusty/086.png",
+      "Subtype": "dusty",
+      "RawPixels": 2472,
+      "Pixels518": 639,
+      "MaskSHA256": "f429c810517b49c81f457f35729289505c231e67a409e076bb63fa705ec1e5d4"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/dusty/087.png",
+      "Subtype": "dusty",
+      "RawPixels": 458,
+      "Pixels518": 109,
+      "MaskSHA256": "71ac780c18007ec6d8f7d20ecc66e1b484f9a01f2071b765bd1dde6faeb0eb46"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/dusty/088.png",
+      "Subtype": "dusty",
+      "RawPixels": 1117,
+      "Pixels518": 278,
+      "MaskSHA256": "a2a25fb5fd2aaf2851255369e0de4606cf25ed196151d20dfb837b186f5cd5b0"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/miss/067.png",
+      "Subtype": "miss",
+      "RawPixels": 51,
+      "Pixels518": 14,
+      "MaskSHA256": "33770d17bc86b3272a6bab349f52f88d1e11ca5f733e4bb74a156412ff9569b1"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/miss/068.png",
+      "Subtype": "miss",
+      "RawPixels": 183,
+      "Pixels518": 47,
+      "MaskSHA256": "c9015431a7feb9acd6aaec41736bb5e77f238e8af496cb634cdf3248181b780f"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/miss/069.png",
+      "Subtype": "miss",
+      "RawPixels": 316,
+      "Pixels518": 84,
+      "MaskSHA256": "b790c6fc1e021d225e18bf08617d4a5f1a0cce5d1c900da6b1afbfe4553f2907"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/miss/070.png",
+      "Subtype": "miss",
+      "RawPixels": 1853,
+      "Pixels518": 475,
+      "MaskSHA256": "4a292ea14e1c1527b32a5899dc2806bb527302e72831fa1bad3a0688697d4858"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/miss/071.png",
+      "Subtype": "miss",
+      "RawPixels": 1132,
+      "Pixels518": 284,
+      "MaskSHA256": "aa0435a8d1d1aa26301401a3fbfbf7762948ea1794c3341175323c74462c6f70"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/miss/072.png",
+      "Subtype": "miss",
+      "RawPixels": 212,
+      "Pixels518": 51,
+      "MaskSHA256": "0742e9b0b281e6ed77699e22096abbe9fbfa50ad9e1a3438528df659acc49c19"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/miss/073.png",
+      "Subtype": "miss",
+      "RawPixels": 69,
+      "Pixels518": 17,
+      "MaskSHA256": "83db923e5c4974f803b962b940339718f83e1167652963ef409113c01762d4e8"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/miss/074.png",
+      "Subtype": "miss",
+      "RawPixels": 5,
+      "Pixels518": 0,
+      "MaskSHA256": "3b1857f58d2ea2256fa6caaaaa21e40404f65653498b1bd1e7ccaf6759aa835d"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/miss/075.png",
+      "Subtype": "miss",
+      "RawPixels": 67,
+      "Pixels518": 17,
+      "MaskSHA256": "a7e333e62cbf69856b3bbaad78928a221729ca16eea2aa1ebac540a04e0fb6f3"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/miss/076.png",
+      "Subtype": "miss",
+      "RawPixels": 185,
+      "Pixels518": 43,
+      "MaskSHA256": "48655f3853a1fee2aceb898aad526695d4d2ea94b3f70db123d43a6a57830acf"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/miss/077.png",
+      "Subtype": "miss",
+      "RawPixels": 120,
+      "Pixels518": 28,
+      "MaskSHA256": "f356c8038202453ace6a93a9338eb6a19e9f272dee80707f4fb9302e98987299"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/miss/078.png",
+      "Subtype": "miss",
+      "RawPixels": 1093,
+      "Pixels518": 270,
+      "MaskSHA256": "6db8d2f9fa1f61beb818abab68b7a7406127b7a60e2f2ece0205a972ecc6f2ca"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/miss/079.png",
+      "Subtype": "miss",
+      "RawPixels": 483,
+      "Pixels518": 123,
+      "MaskSHA256": "0531a3abe6b9d02efd7b4bb9c8fe6da215a63cdfcbddc6874e732e6b1c6c8c2f"
+    },
+    {
+      "ImagePath": "2.5D-glass_part/test/miss/080.png",
+      "Subtype": "miss",
+      "RawPixels": 2475,
+      "Pixels518": 620,
+      "MaskSHA256": "c496c82dabcf8cf03552cf44f372e60d15fd2f3ee494027dfb399d80d8f374fe"
+    }
+  ],
+  "empty_mask_sensitivity": [
+    {
+      "Shot": 1,
+      "Component": "G_PQA",
+      "AllErrorPairs": 1148.0,
+      "ZeroMaskErrorPairs": 91.0,
+      "ZeroMaskErrorSharePct": 7.926829268292683,
+      "NonzeroMaskMissAUROC": 18.692307692307697,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Shot": 1,
+      "Component": "G0",
+      "AllErrorPairs": 462.0,
+      "ZeroMaskErrorPairs": 99.0,
+      "ZeroMaskErrorSharePct": 21.428571428571427,
+      "NonzeroMaskMissAUROC": 72.07692307692308,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Shot": 1,
+      "Component": "L25_Max",
+      "AllErrorPairs": 316.0,
+      "ZeroMaskErrorPairs": 76.0,
+      "ZeroMaskErrorSharePct": 24.050632911392405,
+      "NonzeroMaskMissAUROC": 81.53846153846153,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Shot": 1,
+      "Component": "Q_final",
+      "AllErrorPairs": 346.0,
+      "ZeroMaskErrorPairs": 89.0,
+      "ZeroMaskErrorSharePct": 25.722543352601157,
+      "NonzeroMaskMissAUROC": 80.23076923076923,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Shot": 2,
+      "Component": "G_PQA",
+      "AllErrorPairs": 1215.0,
+      "ZeroMaskErrorPairs": 95.0,
+      "ZeroMaskErrorSharePct": 7.818930041152264,
+      "NonzeroMaskMissAUROC": 13.846153846153841,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Shot": 2,
+      "Component": "G0",
+      "AllErrorPairs": 522.0,
+      "ZeroMaskErrorPairs": 100.0,
+      "ZeroMaskErrorSharePct": 19.157088122605366,
+      "NonzeroMaskMissAUROC": 67.53846153846153,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Shot": 2,
+      "Component": "L25_Max",
+      "AllErrorPairs": 408.0,
+      "ZeroMaskErrorPairs": 88.0,
+      "ZeroMaskErrorSharePct": 21.568627450980394,
+      "NonzeroMaskMissAUROC": 75.38461538461539,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Shot": 2,
+      "Component": "Q_final",
+      "AllErrorPairs": 428.0,
+      "ZeroMaskErrorPairs": 94.0,
+      "ZeroMaskErrorSharePct": 21.962616822429908,
+      "NonzeroMaskMissAUROC": 74.3076923076923,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Shot": 4,
+      "Component": "G_PQA",
+      "AllErrorPairs": 1185.0,
+      "ZeroMaskErrorPairs": 100.0,
+      "ZeroMaskErrorSharePct": 8.438818565400844,
+      "NonzeroMaskMissAUROC": 16.538461538461537,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Shot": 4,
+      "Component": "G0",
+      "AllErrorPairs": 490.0,
+      "ZeroMaskErrorPairs": 100.0,
+      "ZeroMaskErrorSharePct": 20.408163265306122,
+      "NonzeroMaskMissAUROC": 70.0,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Shot": 4,
+      "Component": "L25_Max",
+      "AllErrorPairs": 427.0,
+      "ZeroMaskErrorPairs": 96.0,
+      "ZeroMaskErrorSharePct": 22.482435597189696,
+      "NonzeroMaskMissAUROC": 74.53846153846153,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Shot": 4,
+      "Component": "Q_final",
+      "AllErrorPairs": 437.0,
+      "ZeroMaskErrorPairs": 99.0,
+      "ZeroMaskErrorSharePct": 22.65446224256293,
+      "NonzeroMaskMissAUROC": 74.0,
+      "DiagnosticSubsetOnly": true
+    }
+  ],
+  "without_part_glass_sensitivity": [
+    {
+      "Reference": "original_A",
+      "Shot": 1,
+      "SixDatasetMeanDeltaPP": 0.7922941647392369,
+      "FiveDatasetMeanDeltaPP": 0.7282013441122643,
+      "PositiveOfFive": 5,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Reference": "original_A",
+      "Shot": 2,
+      "SixDatasetMeanDeltaPP": 1.2397360009797824,
+      "FiveDatasetMeanDeltaPP": 0.8210299859888414,
+      "PositiveOfFive": 5,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Reference": "original_A",
+      "Shot": 4,
+      "SixDatasetMeanDeltaPP": 0.9138356663531196,
+      "FiveDatasetMeanDeltaPP": 0.6977686565429663,
+      "PositiveOfFive": 4,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Reference": "K_dual",
+      "Shot": 1,
+      "SixDatasetMeanDeltaPP": 0.03855565570904436,
+      "FiveDatasetMeanDeltaPP": 0.03630460597068913,
+      "PositiveOfFive": 2,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Reference": "K_dual",
+      "Shot": 2,
+      "SixDatasetMeanDeltaPP": 0.3496081855317597,
+      "FiveDatasetMeanDeltaPP": 0.1552941568244923,
+      "PositiveOfFive": 3,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Reference": "K_dual",
+      "Shot": 4,
+      "SixDatasetMeanDeltaPP": 0.44516178366906245,
+      "FiveDatasetMeanDeltaPP": 0.1617163381881876,
+      "PositiveOfFive": 4,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Reference": "DictAS_Kref_cls",
+      "Shot": 1,
+      "SixDatasetMeanDeltaPP": 2.237254599635165,
+      "FiveDatasetMeanDeltaPP": 2.6581733720146503,
+      "PositiveOfFive": 4,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Reference": "DictAS_Kref_cls",
+      "Shot": 2,
+      "SixDatasetMeanDeltaPP": 1.5440759294901139,
+      "FiveDatasetMeanDeltaPP": 2.101068121520821,
+      "PositiveOfFive": 4,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Reference": "DictAS_Kref_cls",
+      "Shot": 4,
+      "SixDatasetMeanDeltaPP": 1.1733558121778638,
+      "FiveDatasetMeanDeltaPP": 1.71222772818185,
+      "PositiveOfFive": 4,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Reference": "DictAS_Kref_seg",
+      "Shot": 1,
+      "SixDatasetMeanDeltaPP": 2.7677824184288564,
+      "FiveDatasetMeanDeltaPP": 2.010921781077764,
+      "PositiveOfFive": 4,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Reference": "DictAS_Kref_seg",
+      "Shot": 2,
+      "SixDatasetMeanDeltaPP": 2.266493681369304,
+      "FiveDatasetMeanDeltaPP": 1.8088955785408376,
+      "PositiveOfFive": 4,
+      "DiagnosticSubsetOnly": true
+    },
+    {
+      "Reference": "DictAS_Kref_seg",
+      "Shot": 4,
+      "SixDatasetMeanDeltaPP": 1.6722726233718195,
+      "FiveDatasetMeanDeltaPP": 1.1780752943043573,
+      "PositiveOfFive": 4,
+      "DiagnosticSubsetOnly": true
+    }
+  ],
+  "quality_background": "User reports nonstandard acquisition and simple imaging equipment; not independently quantified.",
+  "mask_interpretation": "Empty thresholded GT mask affects pixel evaluation, is not a model input, and does not prove the RGB defect signal vanished.",
+  "decision": "Keep Q. Deprioritize part_glass-specific tiny-defect optimization and defer the no-PQA-global full campaign. Preserve all six official datasets.",
+  "remaining_gaps": [
+    "No direct proof tiny-defect visibility explains most miss ranking errors.",
+    "Poor PQA-global ranking not causally separated among CRA, heads, feature extraction and reference matching.",
+    "Only BTAD and part_glass component inference; no proof single scoring change generalizes to six datasets.",
+    "Localization failures and other reference/training-seed robustness remain unaddressed."
+  ],
+  "code_files": [
+    "models_test/q_score_components.py",
+    "models_test/q_score_components_utils.py",
+    "models_test/q_score_components_capture.py",
+    "models_test/q_score_components_reports.py",
+    "models_test/README_q_score_components.md",
+    "tests/test_q_score_components.py",
+    "tests/test_q_score_components_capture.py",
+    "tests/test_q_score_components_reports.py",
+    "tests/test_q_score_components_worker.py"
+  ],
+  "sources": {
+    "run": "E:\\projects\\FSAD\\AdaptCLIP_old\\results\\q_score_components\\Q_components_seed10",
+    "comparison": "E:\\projects\\FSAD\\AdaptCLIP_old\\results\\prepare_q_paper_comparison\\Q_locked_seed10_20261121_104053_485223\\Q_minus_comparators_by_dataset.csv",
+    "comparison_sha256": "04b9d9e09b18404a488de00de16797af54addce8365b792d94da59e5a1dcc7f3",
+    "dataset_meta_sha256": "7a08ce40d4c48e97c3f5e7d5ac9e74f2cb4f89338386739dcf26366cf35dd298"
+  }
+}
