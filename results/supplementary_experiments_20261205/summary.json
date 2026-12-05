@@ -1,0 +1,1646 @@
+{
+  "created_at": "2026-12-05 09:04:29",
+  "run_state": {
+    "created_at": "2026-12-04 16:43:07",
+    "updated_at": "2026-12-05 03:11:41",
+    "steps": {
+      "efficiency": {
+        "status": "completed",
+        "started_at": "2026-12-04 16:43:07",
+        "cmd": [
+          "E:\\env\\miniconda\\Hold_temporarily\\envs\\Adaptclip\\python.exe",
+          "E:\\projects\\FSAD\\AdaptCLIP_old\\models_test\\benchmark_efficiency.py",
+          "--shots",
+          "1",
+          "4",
+          "--warmup",
+          "10",
+          "--runs",
+          "50"
+        ],
+        "finished_at": "2026-12-04 16:49:56",
+        "elapsed_sec": 409.28,
+        "expected_output": "E:\\projects\\FSAD\\AdaptCLIP_old\\Reference\\comparison-algorithm_results\\efficiency_benchmark\\efficiency_summary.md",
+        "artifact_exists": true
+      },
+      "heatmaps": {
+        "status": "completed",
+        "started_at": "2026-12-04 16:49:56",
+        "cmd": [
+          "E:\\env\\miniconda\\Hold_temporarily\\envs\\Adaptclip\\python.exe",
+          "E:\\projects\\FSAD\\AdaptCLIP_old\\models_test\\generate_qualitative_heatmaps.py",
+          "--k_shot",
+          "4",
+          "--seed",
+          "10",
+          "--tile_size",
+          "256"
+        ],
+        "finished_at": "2026-12-04 17:34:52",
+        "elapsed_sec": 2695.5,
+        "expected_output": "E:\\projects\\FSAD\\AdaptCLIP_old\\Reference\\comparison-algorithm_results\\qualitative_heatmaps\\all_7ds_top1_showcase.png",
+        "artifact_exists": true
+      },
+      "fusion_sweep": {
+        "status": "completed",
+        "started_at": "2026-12-04 17:34:52",
+        "cmd": [
+          "E:\\env\\miniconda\\Hold_temporarily\\envs\\Adaptclip\\python.exe",
+          "E:\\projects\\FSAD\\AdaptCLIP_old\\models_test\\sweep_fusion_weights.py",
+          "--shots",
+          "1",
+          "2",
+          "4",
+          "--seed",
+          "10"
+        ],
+        "finished_at": "2026-12-04 21:25:40",
+        "elapsed_sec": 13848.17,
+        "expected_output": "E:\\projects\\FSAD\\AdaptCLIP_old\\Reference\\comparison-algorithm_results\\fusion_weight_sensitivity\\fusion_weight_sensitivity_curve.png",
+        "artifact_exists": true
+      },
+      "card_lite": {
+        "status": "completed",
+        "started_at": "2026-12-04 21:25:40",
+        "cmd": [
+          "E:\\env\\miniconda\\Hold_temporarily\\envs\\Adaptclip\\python.exe",
+          "E:\\projects\\FSAD\\AdaptCLIP_old\\models_test\\eval_comparison_card_lite.py",
+          "--shots",
+          "1",
+          "2",
+          "4",
+          "--seeds",
+          "10",
+          "20",
+          "30"
+        ],
+        "finished_at": "2026-12-05 03:11:41",
+        "elapsed_sec": 20760.81,
+        "expected_output": "E:\\projects\\FSAD\\AdaptCLIP_old\\Reference\\comparison-algorithm_results\\CARD-Lite\\card_lite_7ds_summary.md",
+        "artifact_exists": true
+      }
+    }
+  },
+  "efficiency": {
+    "updated_at": "2026-12-04 16:49:56",
+    "results": [
+      {
+        "algorithm": "WinCLIP+",
+        "backbone": "CLIP ViT-B/16+ (240)",
+        "resolution": "240×240",
+        "dataset": "BTAD",
+        "cls_name": "01",
+        "k_shot": 1,
+        "total_params_M": 208.38,
+        "trainable_params_M": 0.0,
+        "adapter_weight_MB": 0.0,
+        "target_train_time_s": 0.0,
+        "ref_build_ms": 133.54,
+        "infer_ms_mean": 84.68,
+        "infer_ms_std": 2.19,
+        "fps": 11.81,
+        "peak_vram_gb": 1.11,
+        "peak_vram_infer_gb": 0.87,
+        "gpu": {
+          "device": "NVIDIA GeForce RTX 4060 Ti",
+          "vram_total_gb": 16.0,
+          "torch_version": "2.7.1+cu118"
+        }
+      },
+      {
+        "algorithm": "AdaptCLIP",
+        "backbone": "CLIP ViT-L/14@336",
+        "resolution": "518×518",
+        "dataset": "BTAD",
+        "cls_name": "01",
+        "k_shot": 1,
+        "total_params_M": 429.71,
+        "trainable_params_M": 1.76,
+        "adapter_weight_MB": 6.73,
+        "target_train_time_s": 0.0,
+        "ref_build_ms": 305.44,
+        "infer_ms_mean": 250.61,
+        "infer_ms_std": 1.71,
+        "fps": 3.99,
+        "peak_vram_gb": 2.13,
+        "peak_vram_infer_gb": 2.02,
+        "gpu": {
+          "device": "NVIDIA GeForce RTX 4060 Ti",
+          "vram_total_gb": 16.0,
+          "torch_version": "2.6.0+cu124"
+        }
+      },
+      {
+        "algorithm": "AnomalyDINO",
+        "backbone": "DINOv2 ViT-S/14",
+        "resolution": "448×448",
+        "dataset": "BTAD",
+        "cls_name": "01",
+        "k_shot": 1,
+        "total_params_M": 22.06,
+        "trainable_params_M": 0.0,
+        "adapter_weight_MB": 0.0,
+        "target_train_time_s": 0.0,
+        "ref_build_ms": 386.38,
+        "infer_ms_mean": 15.75,
+        "infer_ms_std": 0.42,
+        "fps": 63.48,
+        "peak_vram_gb": 0.25,
+        "peak_vram_infer_gb": 0.15,
+        "gpu": {
+          "device": "NVIDIA GeForce RTX 4060 Ti",
+          "vram_total_gb": 16.0,
+          "torch_version": "2.6.0+cu124"
+        }
+      },
+      {
+        "algorithm": "FoundAD",
+        "backbone": "DINOv2 ViT-L/14",
+        "resolution": "518×518",
+        "dataset": "BTAD",
+        "cls_name": "01",
+        "k_shot": 1,
+        "total_params_M": 315.8,
+        "trainable_params_M": 11.44,
+        "adapter_weight_MB": 43.62,
+        "target_train_time_s": 200.71,
+        "target_train_time_cur_ds_s": 196.55,
+        "ref_build_ms": 0.0,
+        "infer_ms_mean": 38.86,
+        "infer_ms_std": 0.39,
+        "fps": 25.74,
+        "peak_vram_gb": 1.23,
+        "peak_vram_infer_gb": 1.23,
+        "gpu": {
+          "device": "NVIDIA GeForce RTX 4060 Ti",
+          "vram_total_gb": 16.0,
+          "torch_version": "2.6.0+cu124"
+        }
+      },
+      {
+        "algorithm": "CARD",
+        "backbone": "CLIP ViT-L/14 + DINOv2 ViT-L/14-reg4",
+        "resolution": "518×518",
+        "dataset": "BTAD",
+        "cls_name": "01",
+        "k_shot": 1,
+        "total_params_M": 736.88,
+        "trainable_params_M": 4.57,
+        "adapter_weight_MB": 17.43,
+        "target_train_time_s": 0.0,
+        "ref_build_ms": 2452.89,
+        "infer_ms_mean": 774.68,
+        "infer_ms_std": 2.01,
+        "fps": 1.29,
+        "peak_vram_gb": 3.77,
+        "peak_vram_infer_gb": 3.77,
+        "gpu": {
+          "device": "NVIDIA GeForce RTX 4060 Ti",
+          "vram_total_gb": 16.0,
+          "torch_version": "2.6.0+cu124"
+        }
+      },
+      {
+        "algorithm": "CARD-Lite",
+        "backbone": "CLIP ViT-L/14 + DINOv2 ViT-L/14-reg4",
+        "resolution": "518×518",
+        "dataset": "BTAD",
+        "cls_name": "01",
+        "k_shot": 1,
+        "total_params_M": 734.6,
+        "trainable_params_M": 2.28,
+        "adapter_weight_MB": 8.71,
+        "target_train_time_s": 0.0,
+        "ref_build_ms": 2613.25,
+        "infer_ms_mean": 695.49,
+        "infer_ms_std": 12.06,
+        "fps": 1.44,
+        "peak_vram_gb": 3.76,
+        "peak_vram_infer_gb": 3.76,
+        "gpu": {
+          "device": "NVIDIA GeForce RTX 4060 Ti",
+          "vram_total_gb": 16.0,
+          "torch_version": "2.6.0+cu124"
+        }
+      },
+      {
+        "algorithm": "WinCLIP+",
+        "backbone": "CLIP ViT-B/16+ (240)",
+        "resolution": "240×240",
+        "dataset": "BTAD",
+        "cls_name": "01",
+        "k_shot": 4,
+        "total_params_M": 208.38,
+        "trainable_params_M": 0.0,
+        "adapter_weight_MB": 0.0,
+        "target_train_time_s": 0.0,
+        "ref_build_ms": 386.32,
+        "infer_ms_mean": 84.21,
+        "infer_ms_std": 0.57,
+        "fps": 11.87,
+        "peak_vram_gb": 1.11,
+        "peak_vram_infer_gb": 0.88,
+        "gpu": {
+          "device": "NVIDIA GeForce RTX 4060 Ti",
+          "vram_total_gb": 16.0,
+          "torch_version": "2.7.1+cu118"
+        }
+      },
+      {
+        "algorithm": "AdaptCLIP",
+        "backbone": "CLIP ViT-L/14@336",
+        "resolution": "518×518",
+        "dataset": "BTAD",
+        "cls_name": "01",
+        "k_shot": 4,
+        "total_params_M": 429.71,
+        "trainable_params_M": 1.76,
+        "adapter_weight_MB": 6.73,
+        "target_train_time_s": 0.0,
+        "ref_build_ms": 1081.37,
+        "infer_ms_mean": 254.29,
+        "infer_ms_std": 0.71,
+        "fps": 3.93,
+        "peak_vram_gb": 3.18,
+        "peak_vram_infer_gb": 2.08,
+        "gpu": {
+          "device": "NVIDIA GeForce RTX 4060 Ti",
+          "vram_total_gb": 16.0,
+          "torch_version": "2.6.0+cu124"
+        }
+      },
+      {
+        "algorithm": "AnomalyDINO",
+        "backbone": "DINOv2 ViT-S/14",
+        "resolution": "448×448",
+        "dataset": "BTAD",
+        "cls_name": "01",
+        "k_shot": 4,
+        "total_params_M": 22.06,
+        "trainable_params_M": 0.0,
+        "adapter_weight_MB": 0.0,
+        "target_train_time_s": 0.0,
+        "ref_build_ms": 1075.32,
+        "infer_ms_mean": 17.67,
+        "infer_ms_std": 0.39,
+        "fps": 56.58,
+        "peak_vram_gb": 0.28,
+        "peak_vram_infer_gb": 0.25,
+        "gpu": {
+          "device": "NVIDIA GeForce RTX 4060 Ti",
+          "vram_total_gb": 16.0,
+          "torch_version": "2.6.0+cu124"
+        }
+      },
+      {
+        "algorithm": "FoundAD",
+        "backbone": "DINOv2 ViT-L/14",
+        "resolution": "518×518",
+        "dataset": "BTAD",
+        "cls_name": "01",
+        "k_shot": 4,
+        "total_params_M": 315.8,
+        "trainable_params_M": 11.44,
+        "adapter_weight_MB": 43.62,
+        "target_train_time_s": 201.53,
+        "target_train_time_cur_ds_s": 197.14,
+        "ref_build_ms": 0.0,
+        "infer_ms_mean": 38.86,
+        "infer_ms_std": 0.28,
+        "fps": 25.73,
+        "peak_vram_gb": 1.23,
+        "peak_vram_infer_gb": 1.23,
+        "gpu": {
+          "device": "NVIDIA GeForce RTX 4060 Ti",
+          "vram_total_gb": 16.0,
+          "torch_version": "2.6.0+cu124"
+        }
+      },
+      {
+        "algorithm": "CARD",
+        "backbone": "CLIP ViT-L/14 + DINOv2 ViT-L/14-reg4",
+        "resolution": "518×518",
+        "dataset": "BTAD",
+        "cls_name": "01",
+        "k_shot": 4,
+        "total_params_M": 736.88,
+        "trainable_params_M": 4.57,
+        "adapter_weight_MB": 17.43,
+        "target_train_time_s": 0.0,
+        "ref_build_ms": 9455.52,
+        "infer_ms_mean": 1224.15,
+        "infer_ms_std": 55.3,
+        "fps": 0.82,
+        "peak_vram_gb": 5.74,
+        "peak_vram_infer_gb": 5.74,
+        "gpu": {
+          "device": "NVIDIA GeForce RTX 4060 Ti",
+          "vram_total_gb": 16.0,
+          "torch_version": "2.6.0+cu124"
+        }
+      },
+      {
+        "algorithm": "CARD-Lite",
+        "backbone": "CLIP ViT-L/14 + DINOv2 ViT-L/14-reg4",
+        "resolution": "518×518",
+        "dataset": "BTAD",
+        "cls_name": "01",
+        "k_shot": 4,
+        "total_params_M": 734.6,
+        "trainable_params_M": 2.28,
+        "adapter_weight_MB": 8.71,
+        "target_train_time_s": 0.0,
+        "ref_build_ms": 9552.39,
+        "infer_ms_mean": 953.47,
+        "infer_ms_std": 22.68,
+        "fps": 1.05,
+        "peak_vram_gb": 5.73,
+        "peak_vram_infer_gb": 5.73,
+        "gpu": {
+          "device": "NVIDIA GeForce RTX 4060 Ti",
+          "vram_total_gb": 16.0,
+          "torch_version": "2.6.0+cu124"
+        }
+      }
+    ]
+  },
+  "heatmaps": {
+    "total_pngs": 1081,
+    "total_size_mb": 494.3,
+    "tmp_maps_cleaned": true,
+    "showcase_exists": true,
+    "categories": [
+      {
+        "target": "mvtec/screw",
+        "abnormal_pngs": 119,
+        "normal_pngs": 41,
+        "total_pngs": 160,
+        "size_mb": 62.6,
+        "top1_filename": "0140_thread_top_003.png",
+        "top1_CARD_AP": 81.17,
+        "top1_margin": 56.57
+      },
+      {
+        "target": "Visa/pcb4",
+        "abnormal_pngs": 100,
+        "normal_pngs": 101,
+        "total_pngs": 201,
+        "size_mb": 111.34,
+        "top1_filename": "0196_Anomaly_095.png",
+        "top1_CARD_AP": 73.75,
+        "top1_margin": 17.36
+      },
+      {
+        "target": "BTAD/01",
+        "abnormal_pngs": 49,
+        "normal_pngs": 21,
+        "total_pngs": 70,
+        "size_mb": 41.84,
+        "top1_filename": "0032_ko_0033.png",
+        "top1_CARD_AP": 80.45,
+        "top1_margin": 26.24
+      },
+      {
+        "target": "MPDD/bracket_black",
+        "abnormal_pngs": 47,
+        "normal_pngs": 32,
+        "total_pngs": 79,
+        "size_mb": 37.82,
+        "top1_filename": "0059_scratches_015.png",
+        "top1_CARD_AP": 66.9,
+        "top1_margin": 28.35
+      },
+      {
+        "target": "SDD/electrical_commutators",
+        "abnormal_pngs": 56,
+        "normal_pngs": 286,
+        "total_pngs": 342,
+        "size_mb": 156.45,
+        "top1_filename": "0055_defect_kos50_Part4_1.png",
+        "top1_CARD_AP": 83.38,
+        "top1_margin": 5.66
+      },
+      {
+        "target": "DTD/Woven_104",
+        "abnormal_pngs": 80,
+        "normal_pngs": 20,
+        "total_pngs": 100,
+        "size_mb": 66.35,
+        "top1_filename": "0005_bad_005.png",
+        "top1_CARD_AP": 81.64,
+        "top1_margin": 15.57
+      },
+      {
+        "target": "part_glass/2.5D-glass_part",
+        "abnormal_pngs": 29,
+        "normal_pngs": 100,
+        "total_pngs": 129,
+        "size_mb": 17.9,
+        "top1_filename": "0116_miss_068.png",
+        "top1_CARD_AP": 98.58,
+        "top1_margin": 49.89
+      }
+    ]
+  },
+  "fusion_weight_sweep": {
+    "updated_at": "2026-12-04 21:25:39",
+    "datasets": [
+      "mvtec",
+      "Visa",
+      "BTAD",
+      "MPDD",
+      "SDD",
+      "DTD",
+      "part_glass"
+    ],
+    "shots": [
+      1,
+      2,
+      4
+    ],
+    "weights": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "macro": {
+      "1": {
+        "0.00": {
+          "shot": 1,
+          "weight": 0.0,
+          "I-AUROC": 94.886,
+          "I-AP": 95.303,
+          "I-F1max": 91.967,
+          "P-AUROC": 96.602,
+          "P-AP": 55.524,
+          "P-F1max": 55.886,
+          "6-Mean": 81.695,
+          "Img-Mean": 94.052,
+          "Pix-Mean": 69.337
+        },
+        "0.05": {
+          "shot": 1,
+          "weight": 0.05,
+          "I-AUROC": 95.268,
+          "I-AP": 95.586,
+          "I-F1max": 92.366,
+          "P-AUROC": 97.225,
+          "P-AP": 56.793,
+          "P-F1max": 56.758,
+          "6-Mean": 82.332,
+          "Img-Mean": 94.407,
+          "Pix-Mean": 70.259
+        },
+        "0.10": {
+          "shot": 1,
+          "weight": 0.1,
+          "I-AUROC": 95.568,
+          "I-AP": 95.831,
+          "I-F1max": 92.641,
+          "P-AUROC": 97.568,
+          "P-AP": 57.79,
+          "P-F1max": 57.493,
+          "6-Mean": 82.815,
+          "Img-Mean": 94.68,
+          "Pix-Mean": 70.95
+        },
+        "0.15": {
+          "shot": 1,
+          "weight": 0.15,
+          "I-AUROC": 95.766,
+          "I-AP": 95.984,
+          "I-F1max": 92.808,
+          "P-AUROC": 97.795,
+          "P-AP": 58.565,
+          "P-F1max": 58.098,
+          "6-Mean": 83.169,
+          "Img-Mean": 94.853,
+          "Pix-Mean": 71.486
+        },
+        "0.20": {
+          "shot": 1,
+          "weight": 0.2,
+          "I-AUROC": 95.851,
+          "I-AP": 95.983,
+          "I-F1max": 92.887,
+          "P-AUROC": 97.951,
+          "P-AP": 59.144,
+          "P-F1max": 58.591,
+          "6-Mean": 83.401,
+          "Img-Mean": 94.907,
+          "Pix-Mean": 71.895
+        },
+        "0.25": {
+          "shot": 1,
+          "weight": 0.25,
+          "I-AUROC": 95.937,
+          "I-AP": 96.018,
+          "I-F1max": 93.281,
+          "P-AUROC": 98.059,
+          "P-AP": 59.557,
+          "P-F1max": 58.965,
+          "6-Mean": 83.636,
+          "Img-Mean": 95.079,
+          "Pix-Mean": 72.194
+        },
+        "0.30": {
+          "shot": 1,
+          "weight": 0.3,
+          "I-AUROC": 96.014,
+          "I-AP": 96.041,
+          "I-F1max": 93.436,
+          "P-AUROC": 98.134,
+          "P-AP": 59.813,
+          "P-F1max": 59.216,
+          "6-Mean": 83.776,
+          "Img-Mean": 95.164,
+          "Pix-Mean": 72.388
+        },
+        "0.40": {
+          "shot": 1,
+          "weight": 0.4,
+          "I-AUROC": 95.965,
+          "I-AP": 95.877,
+          "I-F1max": 93.485,
+          "P-AUROC": 98.216,
+          "P-AP": 59.896,
+          "P-F1max": 59.48,
+          "6-Mean": 83.82,
+          "Img-Mean": 95.109,
+          "Pix-Mean": 72.531
+        },
+        "0.50": {
+          "shot": 1,
+          "weight": 0.5,
+          "I-AUROC": 95.836,
+          "I-AP": 95.507,
+          "I-F1max": 93.59,
+          "P-AUROC": 98.24,
+          "P-AP": 59.53,
+          "P-F1max": 59.424,
+          "6-Mean": 83.688,
+          "Img-Mean": 94.978,
+          "Pix-Mean": 72.398
+        },
+        "0.60": {
+          "shot": 1,
+          "weight": 0.6,
+          "I-AUROC": 95.613,
+          "I-AP": 95.08,
+          "I-F1max": 93.451,
+          "P-AUROC": 98.227,
+          "P-AP": 58.854,
+          "P-F1max": 59.063,
+          "6-Mean": 83.381,
+          "Img-Mean": 94.715,
+          "Pix-Mean": 72.048
+        },
+        "0.70": {
+          "shot": 1,
+          "weight": 0.7,
+          "I-AUROC": 95.351,
+          "I-AP": 94.7,
+          "I-F1max": 93.441,
+          "P-AUROC": 98.188,
+          "P-AP": 57.95,
+          "P-F1max": 58.44,
+          "6-Mean": 83.012,
+          "Img-Mean": 94.497,
+          "Pix-Mean": 71.526
+        },
+        "0.80": {
+          "shot": 1,
+          "weight": 0.8,
+          "I-AUROC": 95.024,
+          "I-AP": 94.172,
+          "I-F1max": 93.004,
+          "P-AUROC": 98.127,
+          "P-AP": 56.869,
+          "P-F1max": 57.629,
+          "6-Mean": 82.471,
+          "Img-Mean": 94.067,
+          "Pix-Mean": 70.875
+        },
+        "0.90": {
+          "shot": 1,
+          "weight": 0.9,
+          "I-AUROC": 94.696,
+          "I-AP": 93.646,
+          "I-F1max": 92.755,
+          "P-AUROC": 98.048,
+          "P-AP": 55.661,
+          "P-F1max": 56.712,
+          "6-Mean": 81.92,
+          "Img-Mean": 93.699,
+          "Pix-Mean": 70.14
+        },
+        "1.00": {
+          "shot": 1,
+          "weight": 1.0,
+          "I-AUROC": 94.257,
+          "I-AP": 92.954,
+          "I-F1max": 92.003,
+          "P-AUROC": 97.953,
+          "P-AP": 54.392,
+          "P-F1max": 55.728,
+          "6-Mean": 81.215,
+          "Img-Mean": 93.071,
+          "Pix-Mean": 69.358
+        }
+      },
+      "2": {
+        "0.00": {
+          "shot": 2,
+          "weight": 0.0,
+          "I-AUROC": 94.9,
+          "I-AP": 95.148,
+          "I-F1max": 91.91,
+          "P-AUROC": 96.751,
+          "P-AP": 55.427,
+          "P-F1max": 55.711,
+          "6-Mean": 81.641,
+          "Img-Mean": 93.986,
+          "Pix-Mean": 69.296
+        },
+        "0.05": {
+          "shot": 2,
+          "weight": 0.05,
+          "I-AUROC": 95.26,
+          "I-AP": 95.453,
+          "I-F1max": 92.544,
+          "P-AUROC": 97.439,
+          "P-AP": 56.79,
+          "P-F1max": 56.719,
+          "6-Mean": 82.368,
+          "Img-Mean": 94.419,
+          "Pix-Mean": 70.316
+        },
+        "0.10": {
+          "shot": 2,
+          "weight": 0.1,
+          "I-AUROC": 95.561,
+          "I-AP": 95.657,
+          "I-F1max": 92.991,
+          "P-AUROC": 97.804,
+          "P-AP": 57.895,
+          "P-F1max": 57.579,
+          "6-Mean": 82.914,
+          "Img-Mean": 94.736,
+          "Pix-Mean": 71.093
+        },
+        "0.15": {
+          "shot": 2,
+          "weight": 0.15,
+          "I-AUROC": 95.854,
+          "I-AP": 95.892,
+          "I-F1max": 93.096,
+          "P-AUROC": 98.037,
+          "P-AP": 58.785,
+          "P-F1max": 58.304,
+          "6-Mean": 83.328,
+          "Img-Mean": 94.947,
+          "Pix-Mean": 71.709
+        },
+        "0.20": {
+          "shot": 2,
+          "weight": 0.2,
+          "I-AUROC": 96.081,
+          "I-AP": 96.067,
+          "I-F1max": 93.402,
+          "P-AUROC": 98.194,
+          "P-AP": 59.48,
+          "P-F1max": 58.894,
+          "6-Mean": 83.686,
+          "Img-Mean": 95.183,
+          "Pix-Mean": 72.189
+        },
+        "0.25": {
+          "shot": 2,
+          "weight": 0.25,
+          "I-AUROC": 96.218,
+          "I-AP": 96.144,
+          "I-F1max": 93.504,
+          "P-AUROC": 98.304,
+          "P-AP": 60.003,
+          "P-F1max": 59.376,
+          "6-Mean": 83.925,
+          "Img-Mean": 95.289,
+          "Pix-Mean": 72.561
+        },
+        "0.30": {
+          "shot": 2,
+          "weight": 0.3,
+          "I-AUROC": 96.345,
+          "I-AP": 96.208,
+          "I-F1max": 93.427,
+          "P-AUROC": 98.382,
+          "P-AP": 60.375,
+          "P-F1max": 59.763,
+          "6-Mean": 84.084,
+          "Img-Mean": 95.327,
+          "Pix-Mean": 72.84
+        },
+        "0.40": {
+          "shot": 2,
+          "weight": 0.4,
+          "I-AUROC": 96.508,
+          "I-AP": 96.287,
+          "I-F1max": 93.739,
+          "P-AUROC": 98.474,
+          "P-AP": 60.723,
+          "P-F1max": 60.203,
+          "6-Mean": 84.322,
+          "Img-Mean": 95.511,
+          "Pix-Mean": 73.133
+        },
+        "0.50": {
+          "shot": 2,
+          "weight": 0.5,
+          "I-AUROC": 96.545,
+          "I-AP": 96.205,
+          "I-F1max": 93.789,
+          "P-AUROC": 98.512,
+          "P-AP": 60.622,
+          "P-F1max": 60.285,
+          "6-Mean": 84.326,
+          "Img-Mean": 95.513,
+          "Pix-Mean": 73.14
+        },
+        "0.60": {
+          "shot": 2,
+          "weight": 0.6,
+          "I-AUROC": 96.509,
+          "I-AP": 96.138,
+          "I-F1max": 93.951,
+          "P-AUROC": 98.517,
+          "P-AP": 60.149,
+          "P-F1max": 60.042,
+          "6-Mean": 84.218,
+          "Img-Mean": 95.533,
+          "Pix-Mean": 72.903
+        },
+        "0.70": {
+          "shot": 2,
+          "weight": 0.7,
+          "I-AUROC": 96.418,
+          "I-AP": 95.99,
+          "I-F1max": 93.846,
+          "P-AUROC": 98.499,
+          "P-AP": 59.412,
+          "P-F1max": 59.562,
+          "6-Mean": 83.955,
+          "Img-Mean": 95.418,
+          "Pix-Mean": 72.491
+        },
+        "0.80": {
+          "shot": 2,
+          "weight": 0.8,
+          "I-AUROC": 96.252,
+          "I-AP": 95.654,
+          "I-F1max": 93.329,
+          "P-AUROC": 98.462,
+          "P-AP": 58.505,
+          "P-F1max": 58.903,
+          "6-Mean": 83.517,
+          "Img-Mean": 95.078,
+          "Pix-Mean": 71.957
+        },
+        "0.90": {
+          "shot": 2,
+          "weight": 0.9,
+          "I-AUROC": 95.98,
+          "I-AP": 95.243,
+          "I-F1max": 92.852,
+          "P-AUROC": 98.409,
+          "P-AP": 57.479,
+          "P-F1max": 58.138,
+          "6-Mean": 83.017,
+          "Img-Mean": 94.692,
+          "Pix-Mean": 71.342
+        },
+        "1.00": {
+          "shot": 2,
+          "weight": 1.0,
+          "I-AUROC": 95.674,
+          "I-AP": 94.887,
+          "I-F1max": 92.424,
+          "P-AUROC": 98.343,
+          "P-AP": 56.392,
+          "P-F1max": 57.329,
+          "6-Mean": 82.508,
+          "Img-Mean": 94.328,
+          "Pix-Mean": 70.688
+        }
+      },
+      "4": {
+        "0.00": {
+          "shot": 4,
+          "weight": 0.0,
+          "I-AUROC": 94.592,
+          "I-AP": 94.916,
+          "I-F1max": 92.335,
+          "P-AUROC": 96.857,
+          "P-AP": 56.301,
+          "P-F1max": 56.5,
+          "6-Mean": 81.917,
+          "Img-Mean": 93.948,
+          "Pix-Mean": 69.886
+        },
+        "0.05": {
+          "shot": 4,
+          "weight": 0.05,
+          "I-AUROC": 95.143,
+          "I-AP": 95.345,
+          "I-F1max": 92.502,
+          "P-AUROC": 97.602,
+          "P-AP": 57.787,
+          "P-F1max": 57.58,
+          "6-Mean": 82.66,
+          "Img-Mean": 94.33,
+          "Pix-Mean": 70.99
+        },
+        "0.10": {
+          "shot": 4,
+          "weight": 0.1,
+          "I-AUROC": 95.497,
+          "I-AP": 95.637,
+          "I-F1max": 92.977,
+          "P-AUROC": 97.993,
+          "P-AP": 58.998,
+          "P-F1max": 58.503,
+          "6-Mean": 83.268,
+          "Img-Mean": 94.704,
+          "Pix-Mean": 71.831
+        },
+        "0.15": {
+          "shot": 4,
+          "weight": 0.15,
+          "I-AUROC": 95.919,
+          "I-AP": 95.967,
+          "I-F1max": 93.258,
+          "P-AUROC": 98.237,
+          "P-AP": 59.99,
+          "P-F1max": 59.298,
+          "6-Mean": 83.778,
+          "Img-Mean": 95.048,
+          "Pix-Mean": 72.508
+        },
+        "0.20": {
+          "shot": 4,
+          "weight": 0.2,
+          "I-AUROC": 96.237,
+          "I-AP": 96.244,
+          "I-F1max": 93.642,
+          "P-AUROC": 98.398,
+          "P-AP": 60.772,
+          "P-F1max": 59.96,
+          "6-Mean": 84.209,
+          "Img-Mean": 95.374,
+          "Pix-Mean": 73.043
+        },
+        "0.25": {
+          "shot": 4,
+          "weight": 0.25,
+          "I-AUROC": 96.494,
+          "I-AP": 96.458,
+          "I-F1max": 94.074,
+          "P-AUROC": 98.51,
+          "P-AP": 61.362,
+          "P-F1max": 60.493,
+          "6-Mean": 84.565,
+          "Img-Mean": 95.675,
+          "Pix-Mean": 73.455
+        },
+        "0.30": {
+          "shot": 4,
+          "weight": 0.3,
+          "I-AUROC": 96.679,
+          "I-AP": 96.59,
+          "I-F1max": 94.187,
+          "P-AUROC": 98.59,
+          "P-AP": 61.789,
+          "P-F1max": 60.92,
+          "6-Mean": 84.792,
+          "Img-Mean": 95.819,
+          "Pix-Mean": 73.766
+        },
+        "0.40": {
+          "shot": 4,
+          "weight": 0.4,
+          "I-AUROC": 96.911,
+          "I-AP": 96.654,
+          "I-F1max": 94.407,
+          "P-AUROC": 98.686,
+          "P-AP": 62.238,
+          "P-F1max": 61.48,
+          "6-Mean": 85.063,
+          "Img-Mean": 95.991,
+          "Pix-Mean": 74.135
+        },
+        "0.50": {
+          "shot": 4,
+          "weight": 0.5,
+          "I-AUROC": 97.043,
+          "I-AP": 96.714,
+          "I-F1max": 94.662,
+          "P-AUROC": 98.73,
+          "P-AP": 62.205,
+          "P-F1max": 61.688,
+          "6-Mean": 85.174,
+          "Img-Mean": 96.14,
+          "Pix-Mean": 74.208
+        },
+        "0.60": {
+          "shot": 4,
+          "weight": 0.6,
+          "I-AUROC": 97.015,
+          "I-AP": 96.532,
+          "I-F1max": 94.54,
+          "P-AUROC": 98.742,
+          "P-AP": 61.798,
+          "P-F1max": 61.574,
+          "6-Mean": 85.034,
+          "Img-Mean": 96.029,
+          "Pix-Mean": 74.038
+        },
+        "0.70": {
+          "shot": 4,
+          "weight": 0.7,
+          "I-AUROC": 97.017,
+          "I-AP": 96.434,
+          "I-F1max": 94.489,
+          "P-AUROC": 98.733,
+          "P-AP": 61.148,
+          "P-F1max": 61.218,
+          "6-Mean": 84.84,
+          "Img-Mean": 95.98,
+          "Pix-Mean": 73.7
+        },
+        "0.80": {
+          "shot": 4,
+          "weight": 0.8,
+          "I-AUROC": 96.933,
+          "I-AP": 96.236,
+          "I-F1max": 94.417,
+          "P-AUROC": 98.706,
+          "P-AP": 60.319,
+          "P-F1max": 60.687,
+          "6-Mean": 84.55,
+          "Img-Mean": 95.862,
+          "Pix-Mean": 73.237
+        },
+        "0.90": {
+          "shot": 4,
+          "weight": 0.9,
+          "I-AUROC": 96.734,
+          "I-AP": 95.898,
+          "I-F1max": 94.108,
+          "P-AUROC": 98.665,
+          "P-AP": 59.359,
+          "P-F1max": 60.038,
+          "6-Mean": 84.134,
+          "Img-Mean": 95.58,
+          "Pix-Mean": 72.687
+        },
+        "1.00": {
+          "shot": 4,
+          "weight": 1.0,
+          "I-AUROC": 96.472,
+          "I-AP": 95.482,
+          "I-F1max": 93.725,
+          "P-AUROC": 98.612,
+          "P-AP": 58.334,
+          "P-F1max": 59.294,
+          "6-Mean": 83.653,
+          "Img-Mean": 95.226,
+          "Pix-Mean": 72.08
+        }
+      }
+    }
+  },
+  "card_lite_vs_card": {
+    "card_macro": {
+      "1": {
+        "I-AUROC": 95.35,
+        "I-AP": 94.79,
+        "I-F1max": 93.01,
+        "P-AUROC": 97.97,
+        "P-AP": 58.07,
+        "P-F1max": 57.87,
+        "6-Mean": 82.84
+      },
+      "2": {
+        "I-AUROC": 95.29,
+        "I-AP": 94.65,
+        "I-F1max": 92.91,
+        "P-AUROC": 98.1,
+        "P-AP": 58.49,
+        "P-F1max": 58.27,
+        "6-Mean": 82.95
+      },
+      "4": {
+        "I-AUROC": 95.76,
+        "I-AP": 95.73,
+        "I-F1max": 93.66,
+        "P-AUROC": 98.3,
+        "P-AP": 60.26,
+        "P-F1max": 59.59,
+        "6-Mean": 83.88
+      }
+    },
+    "card_lite_macro": {
+      "1": {
+        "I-AUROC": 95.46,
+        "I-AP": 94.83,
+        "I-F1max": 93.0,
+        "P-AUROC": 97.97,
+        "P-AP": 58.07,
+        "P-F1max": 57.87,
+        "6-Mean": 82.87
+      },
+      "2": {
+        "I-AUROC": 95.29,
+        "I-AP": 94.6,
+        "I-F1max": 93.2,
+        "P-AUROC": 98.1,
+        "P-AP": 58.49,
+        "P-F1max": 58.27,
+        "6-Mean": 82.99
+      },
+      "4": {
+        "I-AUROC": 95.92,
+        "I-AP": 95.67,
+        "I-F1max": 93.82,
+        "P-AUROC": 98.3,
+        "P-AP": 60.26,
+        "P-F1max": 59.59,
+        "6-Mean": 83.93
+      }
+    },
+    "card_lite_per_ds": {
+      "1": {
+        "mvtec": {
+          "mean": {
+            "I-AUROC": 97.6877,
+            "I-AP": 98.8955,
+            "I-F1max": 96.8915,
+            "P-AUROC": 96.7579,
+            "P-AP": 60.439,
+            "P-F1max": 59.0422
+          },
+          "std": {
+            "I-AUROC": 0.6487,
+            "I-AP": 0.1849,
+            "I-F1max": 0.3003,
+            "P-AUROC": 0.2029,
+            "P-AP": 1.0502,
+            "P-F1max": 0.8837
+          },
+          "mean_std": {
+            "I-AUROC": "97.7 ± 0.6",
+            "I-AP": "98.9 ± 0.2",
+            "I-F1max": "96.9 ± 0.3",
+            "P-AUROC": "96.8 ± 0.2",
+            "P-AP": "60.4 ± 1.1",
+            "P-F1max": "59.0 ± 0.9"
+          }
+        },
+        "Visa": {
+          "mean": {
+            "I-AUROC": 94.1271,
+            "I-AP": 95.0192,
+            "I-F1max": 89.7944,
+            "P-AUROC": 98.1454,
+            "P-AP": 44.5854,
+            "P-F1max": 50.4804
+          },
+          "std": {
+            "I-AUROC": 0.5534,
+            "I-AP": 0.4633,
+            "I-F1max": 0.6503,
+            "P-AUROC": 0.0482,
+            "P-AP": 0.1262,
+            "P-F1max": 0.1057
+          },
+          "mean_std": {
+            "I-AUROC": "94.1 ± 0.6",
+            "I-AP": "95.0 ± 0.5",
+            "I-F1max": "89.8 ± 0.7",
+            "P-AUROC": "98.1 ± 0.0",
+            "P-AP": "44.6 ± 0.1",
+            "P-F1max": "50.5 ± 0.1"
+          }
+        },
+        "BTAD": {
+          "mean": {
+            "I-AUROC": 96.3347,
+            "I-AP": 98.3391,
+            "I-F1max": 95.2801,
+            "P-AUROC": 98.1439,
+            "P-AP": 69.7394,
+            "P-F1max": 65.6568
+          },
+          "std": {
+            "I-AUROC": 0.4424,
+            "I-AP": 0.255,
+            "I-F1max": 0.8598,
+            "P-AUROC": 0.0817,
+            "P-AP": 1.038,
+            "P-F1max": 0.8895
+          },
+          "mean_std": {
+            "I-AUROC": "96.3 ± 0.4",
+            "I-AP": "98.3 ± 0.3",
+            "I-F1max": "95.3 ± 0.9",
+            "P-AUROC": "98.1 ± 0.1",
+            "P-AP": "69.7 ± 1.0",
+            "P-F1max": "65.7 ± 0.9"
+          }
+        },
+        "MPDD": {
+          "mean": {
+            "I-AUROC": 84.9326,
+            "I-AP": 85.9433,
+            "I-F1max": 86.9869,
+            "P-AUROC": 97.9816,
+            "P-AP": 40.8204,
+            "P-F1max": 43.7559
+          },
+          "std": {
+            "I-AUROC": 1.9974,
+            "I-AP": 2.3989,
+            "I-F1max": 1.4259,
+            "P-AUROC": 0.2681,
+            "P-AP": 3.1952,
+            "P-F1max": 2.2129
+          },
+          "mean_std": {
+            "I-AUROC": "84.9 ± 2.0",
+            "I-AP": "85.9 ± 2.4",
+            "I-F1max": "87.0 ± 1.4",
+            "P-AUROC": "98.0 ± 0.3",
+            "P-AP": "40.8 ± 3.2",
+            "P-F1max": "43.8 ± 2.2"
+          }
+        },
+        "SDD": {
+          "mean": {
+            "I-AUROC": 96.3245,
+            "I-AP": 88.8263,
+            "I-F1max": 88.8257,
+            "P-AUROC": 95.5084,
+            "P-AP": 57.9875,
+            "P-F1max": 58.8483
+          },
+          "std": {
+            "I-AUROC": 0.4969,
+            "I-AP": 4.0355,
+            "I-F1max": 0.4108,
+            "P-AUROC": 0.2659,
+            "P-AP": 4.6016,
+            "P-F1max": 2.6437
+          },
+          "mean_std": {
+            "I-AUROC": "96.3 ± 0.5",
+            "I-AP": "88.8 ± 4.0",
+            "I-F1max": "88.8 ± 0.4",
+            "P-AUROC": "95.5 ± 0.3",
+            "P-AP": "58.0 ± 4.6",
+            "P-F1max": "58.8 ± 2.6"
+          }
+        },
+        "DTD": {
+          "mean": {
+            "I-AUROC": 99.568,
+            "I-AP": 99.6659,
+            "I-F1max": 99.2201,
+            "P-AUROC": 99.3088,
+            "P-AP": 84.3257,
+            "P-F1max": 77.863
+          },
+          "std": {
+            "I-AUROC": 0.0497,
+            "I-AP": 0.0167,
+            "I-F1max": 0.02,
+            "P-AUROC": 0.0346,
+            "P-AP": 0.3781,
+            "P-F1max": 0.2146
+          },
+          "mean_std": {
+            "I-AUROC": "99.6 ± 0.0",
+            "I-AP": "99.7 ± 0.0",
+            "I-F1max": "99.2 ± 0.0",
+            "P-AUROC": "99.3 ± 0.0",
+            "P-AP": "84.3 ± 0.4",
+            "P-F1max": "77.9 ± 0.2"
+          }
+        },
+        "part_glass": {
+          "mean": {
+            "I-AUROC": 99.2644,
+            "I-AP": 97.1254,
+            "I-F1max": 93.9827,
+            "P-AUROC": 99.9542,
+            "P-AP": 48.5992,
+            "P-F1max": 49.4626
+          },
+          "std": {
+            "I-AUROC": 0.3488,
+            "I-AP": 0.3354,
+            "I-F1max": 0.9748,
+            "P-AUROC": 0.0025,
+            "P-AP": 0.1318,
+            "P-F1max": 0.1391
+          },
+          "mean_std": {
+            "I-AUROC": "99.3 ± 0.3",
+            "I-AP": "97.1 ± 0.3",
+            "I-F1max": "94.0 ± 1.0",
+            "P-AUROC": "100.0 ± 0.0",
+            "P-AP": "48.6 ± 0.1",
+            "P-F1max": "49.5 ± 0.1"
+          }
+        }
+      },
+      "2": {
+        "mvtec": {
+          "mean": {
+            "I-AUROC": 98.2958,
+            "I-AP": 99.1522,
+            "I-F1max": 97.5172,
+            "P-AUROC": 96.9194,
+            "P-AP": 61.6633,
+            "P-F1max": 60.084
+          },
+          "std": {
+            "I-AUROC": 0.8121,
+            "I-AP": 0.2004,
+            "I-F1max": 0.3143,
+            "P-AUROC": 0.107,
+            "P-AP": 0.8823,
+            "P-F1max": 0.692
+          },
+          "mean_std": {
+            "I-AUROC": "98.3 ± 0.8",
+            "I-AP": "99.2 ± 0.2",
+            "I-F1max": "97.5 ± 0.3",
+            "P-AUROC": "96.9 ± 0.1",
+            "P-AP": "61.7 ± 0.9",
+            "P-F1max": "60.1 ± 0.7"
+          }
+        },
+        "Visa": {
+          "mean": {
+            "I-AUROC": 95.0829,
+            "I-AP": 95.7801,
+            "I-F1max": 90.9898,
+            "P-AUROC": 98.2675,
+            "P-AP": 45.5266,
+            "P-F1max": 51.1493
+          },
+          "std": {
+            "I-AUROC": 0.4261,
+            "I-AP": 0.3204,
+            "I-F1max": 0.4567,
+            "P-AUROC": 0.0217,
+            "P-AP": 0.3714,
+            "P-F1max": 0.2955
+          },
+          "mean_std": {
+            "I-AUROC": "95.1 ± 0.4",
+            "I-AP": "95.8 ± 0.3",
+            "I-F1max": "91.0 ± 0.5",
+            "P-AUROC": "98.3 ± 0.0",
+            "P-AP": "45.5 ± 0.4",
+            "P-F1max": "51.1 ± 0.3"
+          }
+        },
+        "BTAD": {
+          "mean": {
+            "I-AUROC": 96.8297,
+            "I-AP": 98.4915,
+            "I-F1max": 96.0089,
+            "P-AUROC": 98.1911,
+            "P-AP": 69.6715,
+            "P-F1max": 65.5584
+          },
+          "std": {
+            "I-AUROC": 0.4848,
+            "I-AP": 0.2603,
+            "I-F1max": 0.5728,
+            "P-AUROC": 0.0444,
+            "P-AP": 1.0382,
+            "P-F1max": 0.7937
+          },
+          "mean_std": {
+            "I-AUROC": "96.8 ± 0.5",
+            "I-AP": "98.5 ± 0.3",
+            "I-F1max": "96.0 ± 0.6",
+            "P-AUROC": "98.2 ± 0.0",
+            "P-AP": "69.7 ± 1.0",
+            "P-F1max": "65.6 ± 0.8"
+          }
+        },
+        "MPDD": {
+          "mean": {
+            "I-AUROC": 86.1546,
+            "I-AP": 87.7119,
+            "I-F1max": 88.0229,
+            "P-AUROC": 98.2016,
+            "P-AP": 41.9001,
+            "P-F1max": 45.1165
+          },
+          "std": {
+            "I-AUROC": 2.3033,
+            "I-AP": 3.662,
+            "I-F1max": 0.7078,
+            "P-AUROC": 0.0953,
+            "P-AP": 1.1263,
+            "P-F1max": 1.3659
+          },
+          "mean_std": {
+            "I-AUROC": "86.2 ± 2.3",
+            "I-AP": "87.7 ± 3.7",
+            "I-F1max": "88.0 ± 0.7",
+            "P-AUROC": "98.2 ± 0.1",
+            "P-AP": "41.9 ± 1.1",
+            "P-F1max": "45.1 ± 1.4"
+          }
+        },
+        "SDD": {
+          "mean": {
+            "I-AUROC": 96.3412,
+            "I-AP": 88.8138,
+            "I-F1max": 89.2905,
+            "P-AUROC": 95.8212,
+            "P-AP": 58.2699,
+            "P-F1max": 58.8881
+          },
+          "std": {
+            "I-AUROC": 0.6614,
+            "I-AP": 4.6799,
+            "I-F1max": 0.7973,
+            "P-AUROC": 0.6176,
+            "P-AP": 5.4634,
+            "P-F1max": 3.0381
+          },
+          "mean_std": {
+            "I-AUROC": "96.3 ± 0.7",
+            "I-AP": "88.8 ± 4.7",
+            "I-F1max": "89.3 ± 0.8",
+            "P-AUROC": "95.8 ± 0.6",
+            "P-AP": "58.3 ± 5.5",
+            "P-F1max": "58.9 ± 3.0"
+          }
+        },
+        "DTD": {
+          "mean": {
+            "I-AUROC": 99.6657,
+            "I-AP": 99.6947,
+            "I-F1max": 99.3457,
+            "P-AUROC": 99.3502,
+            "P-AP": 84.5831,
+            "P-F1max": 77.9338
+          },
+          "std": {
+            "I-AUROC": 0.0576,
+            "I-AP": 0.0244,
+            "I-F1max": 0.0745,
+            "P-AUROC": 0.0216,
+            "P-AP": 0.4488,
+            "P-F1max": 0.2253
+          },
+          "mean_std": {
+            "I-AUROC": "99.7 ± 0.1",
+            "I-AP": "99.7 ± 0.0",
+            "I-F1max": "99.3 ± 0.1",
+            "P-AUROC": "99.4 ± 0.0",
+            "P-AP": "84.6 ± 0.4",
+            "P-F1max": "77.9 ± 0.2"
+          }
+        },
+        "part_glass": {
+          "mean": {
+            "I-AUROC": 94.6552,
+            "I-AP": 92.527,
+            "I-F1max": 91.2415,
+            "P-AUROC": 99.9501,
+            "P-AP": 47.8471,
+            "P-F1max": 49.1835
+          },
+          "std": {
+            "I-AUROC": 1.7627,
+            "I-AP": 1.3882,
+            "I-F1max": 1.1701,
+            "P-AUROC": 0.0014,
+            "P-AP": 0.0946,
+            "P-F1max": 0.037
+          },
+          "mean_std": {
+            "I-AUROC": "94.7 ± 1.8",
+            "I-AP": "92.5 ± 1.4",
+            "I-F1max": "91.2 ± 1.2",
+            "P-AUROC": "100.0 ± 0.0",
+            "P-AP": "47.8 ± 0.1",
+            "P-F1max": "49.2 ± 0.0"
+          }
+        }
+      },
+      "4": {
+        "mvtec": {
+          "mean": {
+            "I-AUROC": 99.0731,
+            "I-AP": 99.4442,
+            "I-F1max": 98.2318,
+            "P-AUROC": 97.1231,
+            "P-AP": 63.0616,
+            "P-F1max": 61.3152
+          },
+          "std": {
+            "I-AUROC": 0.0702,
+            "I-AP": 0.023,
+            "I-F1max": 0.1727,
+            "P-AUROC": 0.0462,
+            "P-AP": 0.4519,
+            "P-F1max": 0.3669
+          },
+          "mean_std": {
+            "I-AUROC": "99.1 ± 0.1",
+            "I-AP": "99.4 ± 0.0",
+            "I-F1max": "98.2 ± 0.2",
+            "P-AUROC": "97.1 ± 0.0",
+            "P-AP": "63.1 ± 0.5",
+            "P-F1max": "61.3 ± 0.4"
+          }
+        },
+        "Visa": {
+          "mean": {
+            "I-AUROC": 95.7023,
+            "I-AP": 96.2739,
+            "I-F1max": 91.6476,
+            "P-AUROC": 98.3589,
+            "P-AP": 46.1828,
+            "P-F1max": 51.5473
+          },
+          "std": {
+            "I-AUROC": 0.1945,
+            "I-AP": 0.1513,
+            "I-F1max": 0.3093,
+            "P-AUROC": 0.0139,
+            "P-AP": 0.3374,
+            "P-F1max": 0.3078
+          },
+          "mean_std": {
+            "I-AUROC": "95.7 ± 0.2",
+            "I-AP": "96.3 ± 0.2",
+            "I-F1max": "91.6 ± 0.3",
+            "P-AUROC": "98.4 ± 0.0",
+            "P-AP": "46.2 ± 0.3",
+            "P-F1max": "51.5 ± 0.3"
+          }
+        },
+        "BTAD": {
+          "mean": {
+            "I-AUROC": 96.9877,
+            "I-AP": 98.6254,
+            "I-F1max": 96.2838,
+            "P-AUROC": 98.23,
+            "P-AP": 70.1458,
+            "P-F1max": 65.8786
+          },
+          "std": {
+            "I-AUROC": 0.2206,
+            "I-AP": 0.13,
+            "I-F1max": 0.5068,
+            "P-AUROC": 0.009,
+            "P-AP": 0.4063,
+            "P-F1max": 0.4098
+          },
+          "mean_std": {
+            "I-AUROC": "97.0 ± 0.2",
+            "I-AP": "98.6 ± 0.1",
+            "I-F1max": "96.3 ± 0.5",
+            "P-AUROC": "98.2 ± 0.0",
+            "P-AP": "70.1 ± 0.4",
+            "P-F1max": "65.9 ± 0.4"
+          }
+        },
+        "MPDD": {
+          "mean": {
+            "I-AUROC": 87.6755,
+            "I-AP": 89.055,
+            "I-F1max": 88.5647,
+            "P-AUROC": 98.5165,
+            "P-AP": 44.3832,
+            "P-F1max": 47.3281
+          },
+          "std": {
+            "I-AUROC": 2.8813,
+            "I-AP": 4.1554,
+            "I-F1max": 1.3529,
+            "P-AUROC": 0.154,
+            "P-AP": 2.4831,
+            "P-F1max": 2.5625
+          },
+          "mean_std": {
+            "I-AUROC": "87.7 ± 2.9",
+            "I-AP": "89.1 ± 4.2",
+            "I-F1max": "88.6 ± 1.4",
+            "P-AUROC": "98.5 ± 0.2",
+            "P-AP": "44.4 ± 2.5",
+            "P-F1max": "47.3 ± 2.6"
+          }
+        },
+        "SDD": {
+          "mean": {
+            "I-AUROC": 96.9072,
+            "I-AP": 92.7212,
+            "I-F1max": 90.03,
+            "P-AUROC": 96.5548,
+            "P-AP": 65.8924,
+            "P-F1max": 64.093
+          },
+          "std": {
+            "I-AUROC": 0.2693,
+            "I-AP": 1.2037,
+            "I-F1max": 0.9106,
+            "P-AUROC": 0.5687,
+            "P-AP": 2.1154,
+            "P-F1max": 1.4545
+          },
+          "mean_std": {
+            "I-AUROC": "96.9 ± 0.3",
+            "I-AP": "92.7 ± 1.2",
+            "I-F1max": "90.0 ± 0.9",
+            "P-AUROC": "96.6 ± 0.6",
+            "P-AP": "65.9 ± 2.1",
+            "P-F1max": "64.1 ± 1.5"
+          }
+        },
+        "DTD": {
+          "mean": {
+            "I-AUROC": 99.735,
+            "I-AP": 99.7204,
+            "I-F1max": 99.4172,
+            "P-AUROC": 99.3853,
+            "P-AP": 84.9858,
+            "P-F1max": 78.1341
+          },
+          "std": {
+            "I-AUROC": 0.0506,
+            "I-AP": 0.0213,
+            "I-F1max": 0.0041,
+            "P-AUROC": 0.0692,
+            "P-AP": 0.0357,
+            "P-F1max": 0.0794
+          },
+          "mean_std": {
+            "I-AUROC": "99.7 ± 0.1",
+            "I-AP": "99.7 ± 0.0",
+            "I-F1max": "99.4 ± 0.0",
+            "P-AUROC": "99.4 ± 0.1",
+            "P-AP": "85.0 ± 0.0",
+            "P-F1max": "78.1 ± 0.1"
+          }
+        },
+        "part_glass": {
+          "mean": {
+            "I-AUROC": 95.3908,
+            "I-AP": 93.8693,
+            "I-F1max": 92.568,
+            "P-AUROC": 99.9449,
+            "P-AP": 47.1648,
+            "P-F1max": 48.8523
+          },
+          "std": {
+            "I-AUROC": 2.0099,
+            "I-AP": 0.5089,
+            "I-F1max": 1.9899,
+            "P-AUROC": 0.0023,
+            "P-AP": 0.5594,
+            "P-F1max": 0.7111
+          },
+          "mean_std": {
+            "I-AUROC": "95.4 ± 2.0",
+            "I-AP": "93.9 ± 0.5",
+            "I-F1max": "92.6 ± 2.0",
+            "P-AUROC": "99.9 ± 0.0",
+            "P-AP": "47.2 ± 0.6",
+            "P-F1max": "48.9 ± 0.7"
+          }
+        }
+      }
+    }
+  }
+}
