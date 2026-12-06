@@ -749,8 +749,8 @@ def run_orchestrator(args):
 
     shutil.rmtree(tmp_root, ignore_errors=True)
 
-    # Combine 1 top-contrast sample from each finished dataset into an instant 7-row paper showcase
-    if top1_rows:
+    # Combine 1 top-contrast sample from each finished target into an instant showcase
+    if len(top1_rows) >= 2:
         imgs = [Image.open(r["png_path"]) for r in top1_rows if Path(r["png_path"]).is_file()]
         if imgs:
             w = max(im.width for im in imgs)
@@ -761,9 +761,14 @@ def run_orchestrator(args):
                 showcase.paste(im, (0, y))
                 y += im.height
                 im.close()
-            showcase_path = out_root / "all_7ds_top1_showcase.png"
+            if list(args.targets) == list(DEFAULT_TARGETS):
+                showcase_name = "all_7ds_top1_showcase.png"
+            else:
+                first_ds = args.targets[0].split("/", 1)[0]
+                showcase_name = f"showcase_{first_ds}.png"
+            showcase_path = out_root / showcase_name
             showcase.save(showcase_path, optimize=True)
-            print(f"\nSaved 7-dataset top-1 showcase figure: {showcase_path}")
+            print(f"\nSaved {len(imgs)}-target top-1 showcase figure: {showcase_path}")
 
     print(f"\nAll qualitative heatmaps finished in {time.time() - t_all:.1f}s -> {out_root}")
 
