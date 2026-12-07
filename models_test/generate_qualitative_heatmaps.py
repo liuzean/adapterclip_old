@@ -177,7 +177,7 @@ def resize_maps_np(maps_arr, tile_size: int):
     if t.shape[-2:] != (tile_size, tile_size):
         t = F.interpolate(t.unsqueeze(1), size=(tile_size, tile_size), mode="bilinear", align_corners=False).squeeze(1)
     t = torch.nan_to_num(t, nan=0.0, posinf=0.0, neginf=0.0)
-    return t.numpy().astype(np.float16)
+    return t.numpy().astype(np.float32)
 
 
 # =============================================================================
@@ -381,7 +381,10 @@ def infer_anomalydino(dataset: str, cls_name: str, k_shot: int, seed: int, tile_
                 q_norm = F.normalize(torch.from_numpy(valid).to(device), dim=-1)
                 out_d[mask2] = cosine_1nn_distance_gpu(q_norm, bank).cpu().numpy()
             iscore = float(mean_top1p(out_d))
-            amap = dists2map(out_d.reshape(grid_sz), (tile_size, tile_size)).astype(np.float16)
+            amap = np.nan_to_num(
+                dists2map(out_d.reshape(grid_sz), (tile_size, tile_size)).astype(np.float32),
+                nan=0.0, posinf=0.0, neginf=0.0,
+            )
             all_maps.append(amap)
             all_scores.append(iscore)
 
@@ -432,7 +435,8 @@ def infer_foundad(dataset: str, cls_name: str, k_shot: int, seed: int, tile_size
             pmap = F.interpolate(
                 patch_err.view(-1, 1, h_grid, h_grid), size=(tile_size, tile_size), mode="bilinear", align_corners=False
             ).squeeze(1)
-            all_maps.append(pmap.cpu().numpy().astype(np.float16))
+            pmap = torch.nan_to_num(pmap, nan=0.0, posinf=0.0, neginf=0.0)
+            all_maps.append(pmap.cpu().numpy().astype(np.float32))
             all_scores.append(iscore.cpu().numpy())
 
     return np.concatenate(all_maps, axis=0), np.concatenate(all_scores, axis=0).astype(np.float32)
@@ -551,15 +555,15 @@ def render_category_panels(dataset: str, cls_name: str, tmp_dir: Path, out_dir: 
         if not npz_path.is_file():
             raise FileNotFoundError(f"Missing temporary map file: {npz_path}")
         d = np.load(npz_path)
-        m = d["maps"].astype(np.float32)
-        s = d["scores"].astype(np.float32)
+        m = np.nan_to_num(d["maps"].astype(np.float32), nan=0.0, posinf=0.0, neginf=0.0)
+        s = np.nan_to_num(d["scores"].astype(np.float32), nan=0.0, posinf=0.0, neginf=0.0)
         algo_maps[algo] = m
         algo_scores[algo] = s
         # Category-wide robust bounds [0.5%, 99.8%] for fair normal vs abnormal color scale
         lo = float(np.percentile(m, 0.5))
         hi = float(np.percentile(m, 99.8))
-        if hi <= lo + 1e-8:
-            lo, hi = float(m.min()), float(m.max()) + 1e-6
+        if not (math.isfinite(lo) and math.isfinite(hi)) or hi <= lo + 1e-8:
+            lo, hi = float(np.min(m)), float(np.max(m)) + 1e-6
         algo_norm_bounds[algo] = (lo, hi)
 
     cls_out = out_dir / dataset / cls_name
@@ -685,9 +689,20 @@ def run_orchestrator(args):
     top1_rows = []
     t_all = time.time()
 
+    # Expand any bare dataset names (e.g. "Power_box") into all classes from meta.json
+    expanded_targets = []
     for target in args.targets:
-        if "/" not in target:
-            raise ValueError(f"Target must be formatted as '<dataset>/<class>', got: {target}")
+        if "/" in target:
+            expanded_targets.append(target)
+        else:
+            meta_p = DATASETS_ROOT / target / "meta.json"
+            if not meta_p.is_file():
+                raise ValueError(f"Target must be '<dataset>/<class>' or a valid dataset name with meta.json, got: {target}")
+            ds_classes = list(json.loads(meta_p.read_text(encoding="utf-8"))["test"].keys())
+            for c in ds_classes:
+                expanded_targets.append(f"{target}/{c}")
+
+    for target in expanded_targets:
         ds, cls_name = target.split("/", 1)
         cls_out = out_root / ds / cls_name
         done_marker = cls_out / "top_contrast_index.csv"

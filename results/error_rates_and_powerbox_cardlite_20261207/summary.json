@@ -1,0 +1,3133 @@
+{
+  "archived_at": "2026-12-07 09:18:31",
+  "batch_run_state": {
+    "created_at": "2026-12-06 10:59:42",
+    "updated_at": "2026-12-06 20:31:18",
+    "overall_status": "done",
+    "steps": {
+      "powerbox_cardlite": {
+        "status": "done",
+        "started_at": "2026-12-06 10:59:43",
+        "cmd": [
+          "E:\\env\\miniconda\\Hold_temporarily\\envs\\Adaptclip\\python.exe",
+          "E:\\projects\\FSAD\\AdaptCLIP_old\\models_test\\eval_comparison_card_lite.py",
+          "--datasets",
+          "Power_box",
+          "--shots",
+          "1",
+          "2",
+          "4",
+          "--seeds",
+          "10",
+          "20",
+          "30"
+        ],
+        "finished_at": "2026-12-06 11:25:35",
+        "elapsed_min": 25.87,
+        "returncode": 0
+      },
+      "error_rates": {
+        "status": "done",
+        "started_at": "2026-12-06 11:25:35",
+        "cmd": [
+          "E:\\env\\miniconda\\Hold_temporarily\\envs\\Adaptclip\\python.exe",
+          "E:\\projects\\FSAD\\AdaptCLIP_old\\models_test\\eval_comparison_error_rates.py",
+          "--algorithms",
+          "WinCLIP+",
+          "AdaptCLIP",
+          "AnomalyDINO",
+          "FoundAD",
+          "CARD",
+          "CARD-Lite",
+          "--datasets",
+          "mvtec",
+          "Visa",
+          "BTAD",
+          "MPDD",
+          "SDD",
+          "DTD",
+          "part_glass",
+          "--shots",
+          "1",
+          "2",
+          "4",
+          "--seeds",
+          "10",
+          "20",
+          "30"
+        ],
+        "finished_at": "2026-12-06 20:31:18",
+        "elapsed_min": 545.71,
+        "returncode": 0
+      }
+    },
+    "total_elapsed_min": 571.59
+  },
+  "power_box_card_vs_card_lite": {
+    "CARD": {
+      "1shot": {
+        "mean_std_6sub": {
+          "I-AUROC": "65.7 ± 1.6",
+          "I-AP": "86.1 ± 1.1",
+          "I-F1max": "86.5 ± 0.2",
+          "P-AUROC": "94.8 ± 0.3",
+          "P-AP": "7.9 ± 0.8",
+          "P-F1max": "17.0 ± 1.3"
+        },
+        "sub6": {
+          "I-AUROC": 65.69,
+          "I-AP": 86.11,
+          "I-F1max": 86.47,
+          "P-AUROC": 94.84,
+          "P-AP": 7.93,
+          "P-F1max": 17.03,
+          "6-Mean": 59.68
+        },
+        "sub4": {
+          "I-AUROC": 66.85,
+          "I-AP": 86.74,
+          "I-F1max": 86.62,
+          "P-AUROC": 95.73,
+          "P-AP": 9.59,
+          "P-F1max": 17.66,
+          "6-Mean": 60.53
+        },
+        "per_class_mean": {
+          "Power_box_1short": {
+            "I-AUROC": 57.36,
+            "I-AP": 83.62,
+            "I-F1max": 86.13,
+            "P-AUROC": 94.75,
+            "P-AP": 7.1,
+            "P-F1max": 19.71
+          },
+          "Power_box_2long": {
+            "I-AUROC": 71.14,
+            "I-AP": 89.11,
+            "I-F1max": 86.75,
+            "P-AUROC": 96.97,
+            "P-AP": 17.7,
+            "P-F1max": 25.47
+          },
+          "Power_box_3long": {
+            "I-AUROC": 63.44,
+            "I-AP": 84.66,
+            "I-F1max": 86.2,
+            "P-AUROC": 93.25,
+            "P-AP": 3.31,
+            "P-F1max": 13.29
+          },
+          "Power_box_4long": {
+            "I-AUROC": 63.31,
+            "I-AP": 85.05,
+            "I-F1max": 86.13,
+            "P-AUROC": 92.89,
+            "P-AP": 5.95,
+            "P-F1max": 18.25
+          },
+          "Power_box_5long": {
+            "I-AUROC": 80.56,
+            "I-AP": 93.31,
+            "I-F1max": 86.87,
+            "P-AUROC": 97.27,
+            "P-AP": 13.06,
+            "P-F1max": 23.87
+          },
+          "Power_box_6short": {
+            "I-AUROC": 58.33,
+            "I-AP": 80.94,
+            "I-F1max": 86.75,
+            "P-AUROC": 93.95,
+            "P-AP": 0.48,
+            "P-F1max": 1.6
+          }
+        }
+      },
+      "2shot": {
+        "mean_std_6sub": {
+          "I-AUROC": "65.6 ± 2.4",
+          "I-AP": "86.2 ± 1.2",
+          "I-F1max": "86.8 ± 0.3",
+          "P-AUROC": "95.0 ± 0.4",
+          "P-AP": "8.4 ± 1.0",
+          "P-F1max": "17.4 ± 1.1"
+        },
+        "sub6": {
+          "I-AUROC": 65.59,
+          "I-AP": 86.18,
+          "I-F1max": 86.8,
+          "P-AUROC": 95.05,
+          "P-AP": 8.4,
+          "P-F1max": 17.39,
+          "6-Mean": 59.9
+        },
+        "sub4": {
+          "I-AUROC": 67.24,
+          "I-AP": 87.2,
+          "I-F1max": 86.99,
+          "P-AUROC": 96.23,
+          "P-AP": 10.41,
+          "P-F1max": 18.51,
+          "6-Mean": 61.1
+        },
+        "per_class_mean": {
+          "Power_box_1short": {
+            "I-AUROC": 60.47,
+            "I-AP": 85.09,
+            "I-F1max": 86.54,
+            "P-AUROC": 95.48,
+            "P-AP": 8.77,
+            "P-F1max": 21.98
+          },
+          "Power_box_2long": {
+            "I-AUROC": 72.0,
+            "I-AP": 89.66,
+            "I-F1max": 87.82,
+            "P-AUROC": 96.87,
+            "P-AP": 18.65,
+            "P-F1max": 25.98
+          },
+          "Power_box_3long": {
+            "I-AUROC": 63.25,
+            "I-AP": 85.1,
+            "I-F1max": 86.75,
+            "P-AUROC": 92.82,
+            "P-AP": 3.73,
+            "P-F1max": 14.04
+          },
+          "Power_box_4long": {
+            "I-AUROC": 61.33,
+            "I-AP": 83.2,
+            "I-F1max": 86.13,
+            "P-AUROC": 92.56,
+            "P-AP": 5.07,
+            "P-F1max": 16.25
+          },
+          "Power_box_5long": {
+            "I-AUROC": 79.69,
+            "I-AP": 93.02,
+            "I-F1max": 86.54,
+            "P-AUROC": 97.25,
+            "P-AP": 13.49,
+            "P-F1max": 23.6
+          },
+          "Power_box_6short": {
+            "I-AUROC": 56.81,
+            "I-AP": 81.03,
+            "I-F1max": 87.06,
+            "P-AUROC": 95.33,
+            "P-AP": 0.71,
+            "P-F1max": 2.47
+          }
+        }
+      },
+      "4shot": {
+        "mean_std_6sub": {
+          "I-AUROC": "66.5 ± 1.8",
+          "I-AP": "86.6 ± 0.7",
+          "I-F1max": "87.4 ± 0.6",
+          "P-AUROC": "95.6 ± 0.5",
+          "P-AP": "8.8 ± 0.9",
+          "P-F1max": "17.5 ± 0.9"
+        },
+        "sub6": {
+          "I-AUROC": 66.47,
+          "I-AP": 86.56,
+          "I-F1max": 87.44,
+          "P-AUROC": 95.64,
+          "P-AP": 8.76,
+          "P-F1max": 17.5,
+          "6-Mean": 60.4
+        },
+        "sub4": {
+          "I-AUROC": 67.94,
+          "I-AP": 87.34,
+          "I-F1max": 87.52,
+          "P-AUROC": 96.45,
+          "P-AP": 10.67,
+          "P-F1max": 18.26,
+          "6-Mean": 61.36
+        },
+        "per_class_mean": {
+          "Power_box_1short": {
+            "I-AUROC": 57.81,
+            "I-AP": 83.83,
+            "I-F1max": 86.75,
+            "P-AUROC": 96.1,
+            "P-AP": 8.29,
+            "P-F1max": 20.95
+          },
+          "Power_box_2long": {
+            "I-AUROC": 75.25,
+            "I-AP": 90.87,
+            "I-F1max": 88.41,
+            "P-AUROC": 97.18,
+            "P-AP": 20.08,
+            "P-F1max": 26.2
+          },
+          "Power_box_3long": {
+            "I-AUROC": 63.11,
+            "I-AP": 84.64,
+            "I-F1max": 87.81,
+            "P-AUROC": 94.31,
+            "P-AP": 4.39,
+            "P-F1max": 15.77
+          },
+          "Power_box_4long": {
+            "I-AUROC": 63.92,
+            "I-AP": 85.37,
+            "I-F1max": 86.75,
+            "P-AUROC": 93.7,
+            "P-AP": 5.49,
+            "P-F1max": 16.21
+          },
+          "Power_box_5long": {
+            "I-AUROC": 80.83,
+            "I-AP": 93.66,
+            "I-F1max": 87.01,
+            "P-AUROC": 97.46,
+            "P-AP": 13.45,
+            "P-F1max": 23.31
+          },
+          "Power_box_6short": {
+            "I-AUROC": 57.89,
+            "I-AP": 81.0,
+            "I-F1max": 87.93,
+            "P-AUROC": 95.06,
+            "P-AP": 0.88,
+            "P-F1max": 2.56
+          }
+        }
+      }
+    },
+    "CARD-Lite": {
+      "1shot": {
+        "mean_std_6sub": {
+          "I-AUROC": "67.5 ± 2.5",
+          "I-AP": "86.9 ± 1.6",
+          "I-F1max": "86.5 ± 0.2",
+          "P-AUROC": "94.8 ± 0.3",
+          "P-AP": "7.9 ± 0.8",
+          "P-F1max": "17.0 ± 1.3"
+        },
+        "sub6": {
+          "I-AUROC": 67.5,
+          "I-AP": 86.86,
+          "I-F1max": 86.45,
+          "P-AUROC": 94.84,
+          "P-AP": 7.93,
+          "P-F1max": 17.03,
+          "6-Mean": 60.1
+        },
+        "sub4": {
+          "I-AUROC": 68.01,
+          "I-AP": 87.28,
+          "I-F1max": 86.62,
+          "P-AUROC": 95.73,
+          "P-AP": 9.59,
+          "P-F1max": 17.66,
+          "6-Mean": 60.82
+        },
+        "per_class_mean": {
+          "Power_box_1short": {
+            "I-AUROC": 58.36,
+            "I-AP": 83.69,
+            "I-F1max": 86.13,
+            "P-AUROC": 94.75,
+            "P-AP": 7.1,
+            "P-F1max": 19.71
+          },
+          "Power_box_2long": {
+            "I-AUROC": 70.81,
+            "I-AP": 88.99,
+            "I-F1max": 86.76,
+            "P-AUROC": 96.97,
+            "P-AP": 17.7,
+            "P-F1max": 25.47
+          },
+          "Power_box_3long": {
+            "I-AUROC": 67.67,
+            "I-AP": 86.9,
+            "I-F1max": 86.13,
+            "P-AUROC": 93.25,
+            "P-AP": 3.31,
+            "P-F1max": 13.29
+          },
+          "Power_box_4long": {
+            "I-AUROC": 65.33,
+            "I-AP": 85.12,
+            "I-F1max": 86.13,
+            "P-AUROC": 92.89,
+            "P-AP": 5.95,
+            "P-F1max": 18.25
+          },
+          "Power_box_5long": {
+            "I-AUROC": 79.67,
+            "I-AP": 92.97,
+            "I-F1max": 86.62,
+            "P-AUROC": 97.27,
+            "P-AP": 13.06,
+            "P-F1max": 23.87
+          },
+          "Power_box_6short": {
+            "I-AUROC": 63.19,
+            "I-AP": 83.49,
+            "I-F1max": 86.97,
+            "P-AUROC": 93.95,
+            "P-AP": 0.48,
+            "P-F1max": 1.6
+          }
+        }
+      },
+      "2shot": {
+        "mean_std_6sub": {
+          "I-AUROC": "67.7 ± 3.0",
+          "I-AP": "87.0 ± 1.8",
+          "I-F1max": "86.9 ± 0.2",
+          "P-AUROC": "95.0 ± 0.4",
+          "P-AP": "8.4 ± 1.0",
+          "P-F1max": "17.4 ± 1.1"
+        },
+        "sub6": {
+          "I-AUROC": 67.73,
+          "I-AP": 87.03,
+          "I-F1max": 86.9,
+          "P-AUROC": 95.05,
+          "P-AP": 8.4,
+          "P-F1max": 17.39,
+          "6-Mean": 60.42
+        },
+        "sub4": {
+          "I-AUROC": 69.15,
+          "I-AP": 88.11,
+          "I-F1max": 87.13,
+          "P-AUROC": 96.23,
+          "P-AP": 10.41,
+          "P-F1max": 18.51,
+          "6-Mean": 61.59
+        },
+        "per_class_mean": {
+          "Power_box_1short": {
+            "I-AUROC": 61.89,
+            "I-AP": 85.5,
+            "I-F1max": 86.54,
+            "P-AUROC": 95.48,
+            "P-AP": 8.77,
+            "P-F1max": 21.98
+          },
+          "Power_box_2long": {
+            "I-AUROC": 73.44,
+            "I-AP": 90.02,
+            "I-F1max": 88.05,
+            "P-AUROC": 96.87,
+            "P-AP": 18.65,
+            "P-F1max": 25.98
+          },
+          "Power_box_3long": {
+            "I-AUROC": 66.42,
+            "I-AP": 86.52,
+            "I-F1max": 86.75,
+            "P-AUROC": 92.82,
+            "P-AP": 3.73,
+            "P-F1max": 14.04
+          },
+          "Power_box_4long": {
+            "I-AUROC": 63.33,
+            "I-AP": 83.21,
+            "I-F1max": 86.13,
+            "P-AUROC": 92.56,
+            "P-AP": 5.07,
+            "P-F1max": 16.25
+          },
+          "Power_box_5long": {
+            "I-AUROC": 79.47,
+            "I-AP": 92.77,
+            "I-F1max": 86.77,
+            "P-AUROC": 97.25,
+            "P-AP": 13.49,
+            "P-F1max": 23.6
+          },
+          "Power_box_6short": {
+            "I-AUROC": 61.81,
+            "I-AP": 84.14,
+            "I-F1max": 87.17,
+            "P-AUROC": 95.33,
+            "P-AP": 0.71,
+            "P-F1max": 2.47
+          }
+        }
+      },
+      "4shot": {
+        "mean_std_6sub": {
+          "I-AUROC": "69.4 ± 2.9",
+          "I-AP": "88.0 ± 1.5",
+          "I-F1max": "87.6 ± 0.5",
+          "P-AUROC": "95.6 ± 0.5",
+          "P-AP": "8.8 ± 0.9",
+          "P-F1max": "17.5 ± 0.9"
+        },
+        "sub6": {
+          "I-AUROC": 69.45,
+          "I-AP": 87.97,
+          "I-F1max": 87.61,
+          "P-AUROC": 95.64,
+          "P-AP": 8.76,
+          "P-F1max": 17.5,
+          "6-Mean": 61.16
+        },
+        "sub4": {
+          "I-AUROC": 70.31,
+          "I-AP": 88.51,
+          "I-F1max": 87.78,
+          "P-AUROC": 96.45,
+          "P-AP": 10.67,
+          "P-F1max": 18.26,
+          "6-Mean": 62.0
+        },
+        "per_class_mean": {
+          "Power_box_1short": {
+            "I-AUROC": 60.39,
+            "I-AP": 85.0,
+            "I-F1max": 86.75,
+            "P-AUROC": 96.1,
+            "P-AP": 8.29,
+            "P-F1max": 20.95
+          },
+          "Power_box_2long": {
+            "I-AUROC": 76.78,
+            "I-AP": 91.51,
+            "I-F1max": 88.85,
+            "P-AUROC": 97.18,
+            "P-AP": 20.08,
+            "P-F1max": 26.2
+          },
+          "Power_box_3long": {
+            "I-AUROC": 69.67,
+            "I-AP": 88.13,
+            "I-F1max": 87.81,
+            "P-AUROC": 94.31,
+            "P-AP": 4.39,
+            "P-F1max": 15.77
+          },
+          "Power_box_4long": {
+            "I-AUROC": 65.78,
+            "I-AP": 85.66,
+            "I-F1max": 86.75,
+            "P-AUROC": 93.7,
+            "P-AP": 5.49,
+            "P-F1max": 16.21
+          },
+          "Power_box_5long": {
+            "I-AUROC": 82.36,
+            "I-AP": 94.1,
+            "I-F1max": 87.48,
+            "P-AUROC": 97.46,
+            "P-AP": 13.45,
+            "P-F1max": 23.31
+          },
+          "Power_box_6short": {
+            "I-AUROC": 61.72,
+            "I-AP": 83.43,
+            "I-F1max": 88.04,
+            "P-AUROC": 95.06,
+            "P-AP": 0.88,
+            "P-F1max": 2.56
+          }
+        }
+      }
+    }
+  },
+  "plan_a_offline_seed10": {
+    "updated_at": "2026-12-06 10:43:18",
+    "datasets": [
+      "Visa",
+      "BTAD",
+      "MPDD",
+      "SDD",
+      "DTD",
+      "part_glass"
+    ],
+    "results": {
+      "AdaptCLIP (A)": {
+        "1": {
+          "macro": {
+            "FPR@F1max": 15.29,
+            "FNR@F1max": 11.23,
+            "FPR@W0.2": 35.88,
+            "FNR@W0.2": 3.24,
+            "WeightedErr": 9.76,
+            "FPR@95%TPR": 42.83
+          },
+          "per_ds": {
+            "Visa": {
+              "FPR@F1max": 20.74,
+              "FNR@F1max": 8.5,
+              "FPR@W0.2": 34.8,
+              "FNR@W0.2": 2.5,
+              "WeightedErr": 8.96,
+              "FPR@95%TPR": 33.86
+            },
+            "BTAD": {
+              "FPR@F1max": 32.56,
+              "FNR@F1max": 7.6,
+              "FPR@W0.2": 36.15,
+              "FNR@W0.2": 2.68,
+              "WeightedErr": 9.38,
+              "FPR@95%TPR": 37.68
+            },
+            "MPDD": {
+              "FPR@F1max": 30.73,
+              "FNR@F1max": 9.44,
+              "FPR@W0.2": 47.71,
+              "FNR@W0.2": 2.38,
+              "WeightedErr": 11.45,
+              "FPR@95%TPR": 52.05
+            },
+            "SDD": {
+              "FPR@F1max": 1.4,
+              "FNR@F1max": 10.71,
+              "FPR@W0.2": 3.5,
+              "FNR@W0.2": 8.93,
+              "WeightedErr": 7.84,
+              "FPR@95%TPR": 45.1
+            },
+            "DTD": {
+              "FPR@F1max": 6.33,
+              "FNR@F1max": 3.55,
+              "FPR@W0.2": 8.1,
+              "FNR@W0.2": 2.92,
+              "WeightedErr": 3.96,
+              "FPR@95%TPR": 11.29
+            },
+            "part_glass": {
+              "FPR@F1max": 0.0,
+              "FNR@F1max": 27.59,
+              "FPR@W0.2": 85.0,
+              "FNR@W0.2": 0.0,
+              "WeightedErr": 17.0,
+              "FPR@95%TPR": 77.0
+            }
+          }
+        },
+        "2": {
+          "macro": {
+            "FPR@F1max": 14.26,
+            "FNR@F1max": 12.12,
+            "FPR@W0.2": 36.87,
+            "FNR@W0.2": 3.35,
+            "WeightedErr": 10.06,
+            "FPR@95%TPR": 42.24
+          },
+          "per_ds": {
+            "Visa": {
+              "FPR@F1max": 14.91,
+              "FNR@F1max": 10.08,
+              "FPR@W0.2": 32.96,
+              "FNR@W0.2": 2.75,
+              "WeightedErr": 8.79,
+              "FPR@95%TPR": 30.97
+            },
+            "BTAD": {
+              "FPR@F1max": 33.12,
+              "FNR@F1max": 6.92,
+              "FPR@W0.2": 33.17,
+              "FNR@W0.2": 3.87,
+              "WeightedErr": 9.73,
+              "FPR@95%TPR": 35.82
+            },
+            "MPDD": {
+              "FPR@F1max": 30.99,
+              "FNR@F1max": 7.49,
+              "FPR@W0.2": 46.82,
+              "FNR@W0.2": 1.55,
+              "WeightedErr": 10.6,
+              "FPR@95%TPR": 49.55
+            },
+            "SDD": {
+              "FPR@F1max": 2.1,
+              "FNR@F1max": 10.71,
+              "FPR@W0.2": 3.85,
+              "FNR@W0.2": 8.93,
+              "WeightedErr": 7.91,
+              "FPR@95%TPR": 37.06
+            },
+            "DTD": {
+              "FPR@F1max": 4.45,
+              "FNR@F1max": 3.03,
+              "FPR@W0.2": 4.45,
+              "FNR@W0.2": 3.03,
+              "WeightedErr": 3.31,
+              "FPR@95%TPR": 12.03
+            },
+            "part_glass": {
+              "FPR@F1max": 0.0,
+              "FNR@F1max": 34.48,
+              "FPR@W0.2": 100.0,
+              "FNR@W0.2": 0.0,
+              "WeightedErr": 20.0,
+              "FPR@95%TPR": 88.0
+            }
+          }
+        },
+        "4": {
+          "macro": {
+            "FPR@F1max": 12.71,
+            "FNR@F1max": 13.3,
+            "FPR@W0.2": 32.48,
+            "FNR@W0.2": 3.64,
+            "WeightedErr": 9.41,
+            "FPR@95%TPR": 38.81
+          },
+          "per_ds": {
+            "Visa": {
+              "FPR@F1max": 11.48,
+              "FNR@F1max": 12.0,
+              "FPR@W0.2": 32.19,
+              "FNR@W0.2": 2.67,
+              "WeightedErr": 8.57,
+              "FPR@95%TPR": 30.53
+            },
+            "BTAD": {
+              "FPR@F1max": 34.45,
+              "FNR@F1max": 9.49,
+              "FPR@W0.2": 36.56,
+              "FNR@W0.2": 1.86,
+              "WeightedErr": 8.8,
+              "FPR@95%TPR": 32.34
+            },
+            "MPDD": {
+              "FPR@F1max": 23.13,
+              "FNR@F1max": 10.92,
+              "FPR@W0.2": 41.98,
+              "FNR@W0.2": 2.63,
+              "WeightedErr": 10.5,
+              "FPR@95%TPR": 51.05
+            },
+            "SDD": {
+              "FPR@F1max": 1.75,
+              "FNR@F1max": 10.71,
+              "FPR@W0.2": 3.15,
+              "FNR@W0.2": 8.93,
+              "WeightedErr": 7.77,
+              "FPR@95%TPR": 31.47
+            },
+            "DTD": {
+              "FPR@F1max": 5.42,
+              "FNR@F1max": 2.19,
+              "FPR@W0.2": 5.0,
+              "FNR@W0.2": 2.3,
+              "WeightedErr": 2.84,
+              "FPR@95%TPR": 11.45
+            },
+            "part_glass": {
+              "FPR@F1max": 0.0,
+              "FNR@F1max": 34.48,
+              "FPR@W0.2": 76.0,
+              "FNR@W0.2": 3.45,
+              "WeightedErr": 17.96,
+              "FPR@95%TPR": 76.0
+            }
+          }
+        }
+      },
+      "Q (+双输出)": {
+        "1": {
+          "macro": {
+            "FPR@F1max": 14.46,
+            "FNR@F1max": 11.09,
+            "FPR@W0.2": 27.45,
+            "FNR@W0.2": 4.35,
+            "WeightedErr": 8.97,
+            "FPR@95%TPR": 41.27
+          },
+          "per_ds": {
+            "Visa": {
+              "FPR@F1max": 18.35,
+              "FNR@F1max": 9.75,
+              "FPR@W0.2": 33.09,
+              "FNR@W0.2": 2.92,
+              "WeightedErr": 8.95,
+              "FPR@95%TPR": 31.18
+            },
+            "BTAD": {
+              "FPR@F1max": 30.03,
+              "FNR@F1max": 4.48,
+              "FPR@W0.2": 25.53,
+              "FNR@W0.2": 3.87,
+              "WeightedErr": 8.21,
+              "FPR@95%TPR": 38.6
+            },
+            "MPDD": {
+              "FPR@F1max": 31.95,
+              "FNR@F1max": 5.84,
+              "FPR@W0.2": 42.33,
+              "FNR@W0.2": 2.01,
+              "WeightedErr": 10.08,
+              "FPR@95%TPR": 47.75
+            },
+            "SDD": {
+              "FPR@F1max": 0.35,
+              "FNR@F1max": 17.86,
+              "FPR@W0.2": 5.94,
+              "FNR@W0.2": 7.14,
+              "WeightedErr": 6.9,
+              "FPR@95%TPR": 27.62
+            },
+            "DTD": {
+              "FPR@F1max": 6.1,
+              "FNR@F1max": 4.5,
+              "FPR@W0.2": 8.79,
+              "FNR@W0.2": 3.24,
+              "WeightedErr": 4.35,
+              "FPR@95%TPR": 13.46
+            },
+            "part_glass": {
+              "FPR@F1max": 0.0,
+              "FNR@F1max": 24.14,
+              "FPR@W0.2": 49.0,
+              "FNR@W0.2": 6.9,
+              "WeightedErr": 15.32,
+              "FPR@95%TPR": 89.0
+            }
+          }
+        },
+        "2": {
+          "macro": {
+            "FPR@F1max": 13.44,
+            "FNR@F1max": 10.95,
+            "FPR@W0.2": 25.38,
+            "FNR@W0.2": 4.92,
+            "WeightedErr": 9.01,
+            "FPR@95%TPR": 38.9
+          },
+          "per_ds": {
+            "Visa": {
+              "FPR@F1max": 16.82,
+              "FNR@F1max": 7.92,
+              "FPR@W0.2": 24.64,
+              "FNR@W0.2": 4.33,
+              "WeightedErr": 8.39,
+              "FPR@95%TPR": 28.14
+            },
+            "BTAD": {
+              "FPR@F1max": 28.61,
+              "FNR@F1max": 5.29,
+              "FPR@W0.2": 23.86,
+              "FNR@W0.2": 4.21,
+              "WeightedErr": 8.14,
+              "FPR@95%TPR": 39.4
+            },
+            "MPDD": {
+              "FPR@F1max": 27.52,
+              "FNR@F1max": 5.07,
+              "FPR@W0.2": 33.98,
+              "FNR@W0.2": 2.34,
+              "WeightedErr": 8.67,
+              "FPR@95%TPR": 40.23
+            },
+            "SDD": {
+              "FPR@F1max": 0.7,
+              "FNR@F1max": 16.07,
+              "FPR@W0.2": 4.9,
+              "FNR@W0.2": 7.14,
+              "WeightedErr": 6.69,
+              "FPR@95%TPR": 26.22
+            },
+            "DTD": {
+              "FPR@F1max": 6.98,
+              "FNR@F1max": 3.76,
+              "FPR@W0.2": 15.9,
+              "FNR@W0.2": 1.15,
+              "WeightedErr": 4.1,
+              "FPR@95%TPR": 13.4
+            },
+            "part_glass": {
+              "FPR@F1max": 0.0,
+              "FNR@F1max": 27.59,
+              "FPR@W0.2": 49.0,
+              "FNR@W0.2": 10.34,
+              "WeightedErr": 18.08,
+              "FPR@95%TPR": 86.0
+            }
+          }
+        },
+        "4": {
+          "macro": {
+            "FPR@F1max": 13.36,
+            "FNR@F1max": 10.54,
+            "FPR@W0.2": 18.96,
+            "FNR@W0.2": 5.58,
+            "WeightedErr": 8.26,
+            "FPR@95%TPR": 37.83
+          },
+          "per_ds": {
+            "Visa": {
+              "FPR@F1max": 16.42,
+              "FNR@F1max": 8.08,
+              "FPR@W0.2": 26.04,
+              "FNR@W0.2": 3.75,
+              "WeightedErr": 8.21,
+              "FPR@95%TPR": 28.47
+            },
+            "BTAD": {
+              "FPR@F1max": 29.39,
+              "FNR@F1max": 5.29,
+              "FPR@W0.2": 20.5,
+              "FNR@W0.2": 4.04,
+              "WeightedErr": 7.33,
+              "FPR@95%TPR": 32.55
+            },
+            "MPDD": {
+              "FPR@F1max": 26.46,
+              "FNR@F1max": 3.57,
+              "FPR@W0.2": 28.68,
+              "FNR@W0.2": 2.46,
+              "WeightedErr": 7.7,
+              "FPR@95%TPR": 34.81
+            },
+            "SDD": {
+              "FPR@F1max": 0.35,
+              "FNR@F1max": 16.07,
+              "FPR@W0.2": 3.85,
+              "FNR@W0.2": 7.14,
+              "WeightedErr": 6.48,
+              "FPR@95%TPR": 21.68
+            },
+            "DTD": {
+              "FPR@F1max": 7.56,
+              "FNR@F1max": 2.62,
+              "FPR@W0.2": 8.72,
+              "FNR@W0.2": 2.3,
+              "WeightedErr": 3.59,
+              "FPR@95%TPR": 12.49
+            },
+            "part_glass": {
+              "FPR@F1max": 0.0,
+              "FNR@F1max": 27.59,
+              "FPR@W0.2": 26.0,
+              "FNR@W0.2": 13.79,
+              "WeightedErr": 16.23,
+              "FPR@95%TPR": 97.0
+            }
+          }
+        }
+      },
+      "T (+D4/HFlip)": {
+        "1": {
+          "macro": {
+            "FPR@F1max": 13.46,
+            "FNR@F1max": 9.96,
+            "FPR@W0.2": 23.25,
+            "FNR@W0.2": 2.97,
+            "WeightedErr": 7.03,
+            "FPR@95%TPR": 26.55
+          },
+          "per_ds": {
+            "Visa": {
+              "FPR@F1max": 14.45,
+              "FNR@F1max": 10.92,
+              "FPR@W0.2": 31.99,
+              "FNR@W0.2": 3.17,
+              "WeightedErr": 8.93,
+              "FPR@95%TPR": 29.61
+            },
+            "BTAD": {
+              "FPR@F1max": 29.06,
+              "FNR@F1max": 7.09,
+              "FPR@W0.2": 24.42,
+              "FNR@W0.2": 3.54,
+              "WeightedErr": 7.72,
+              "FPR@95%TPR": 28.11
+            },
+            "MPDD": {
+              "FPR@F1max": 27.62,
+              "FNR@F1max": 11.19,
+              "FPR@W0.2": 43.73,
+              "FNR@W0.2": 1.9,
+              "WeightedErr": 10.27,
+              "FPR@95%TPR": 47.16
+            },
+            "SDD": {
+              "FPR@F1max": 0.7,
+              "FNR@F1max": 14.29,
+              "FPR@W0.2": 5.24,
+              "FNR@W0.2": 7.14,
+              "WeightedErr": 6.76,
+              "FPR@95%TPR": 24.13
+            },
+            "DTD": {
+              "FPR@F1max": 8.95,
+              "FNR@F1max": 2.51,
+              "FPR@W0.2": 10.08,
+              "FNR@W0.2": 2.09,
+              "WeightedErr": 3.69,
+              "FPR@95%TPR": 13.3
+            },
+            "part_glass": {
+              "FPR@F1max": 0.0,
+              "FNR@F1max": 13.79,
+              "FPR@W0.2": 24.0,
+              "FNR@W0.2": 0.0,
+              "WeightedErr": 4.8,
+              "FPR@95%TPR": 17.0
+            }
+          }
+        },
+        "2": {
+          "macro": {
+            "FPR@F1max": 12.88,
+            "FNR@F1max": 9.59,
+            "FPR@W0.2": 22.7,
+            "FNR@W0.2": 3.72,
+            "WeightedErr": 7.52,
+            "FPR@95%TPR": 29.4
+          },
+          "per_ds": {
+            "Visa": {
+              "FPR@F1max": 16.67,
+              "FNR@F1max": 7.42,
+              "FPR@W0.2": 29.33,
+              "FNR@W0.2": 3.0,
+              "WeightedErr": 8.27,
+              "FPR@95%TPR": 27.17
+            },
+            "BTAD": {
+              "FPR@F1max": 23.83,
+              "FNR@F1max": 4.98,
+              "FPR@W0.2": 18.44,
+              "FNR@W0.2": 4.21,
+              "WeightedErr": 7.05,
+              "FPR@95%TPR": 34.59
+            },
+            "MPDD": {
+              "FPR@F1max": 31.01,
+              "FNR@F1max": 6.5,
+              "FPR@W0.2": 41.01,
+              "FNR@W0.2": 1.9,
+              "WeightedErr": 9.72,
+              "FPR@95%TPR": 44.98
+            },
+            "SDD": {
+              "FPR@F1max": 0.7,
+              "FNR@F1max": 14.29,
+              "FPR@W0.2": 5.24,
+              "FNR@W0.2": 7.14,
+              "WeightedErr": 6.76,
+              "FPR@95%TPR": 22.73
+            },
+            "DTD": {
+              "FPR@F1max": 5.1,
+              "FNR@F1max": 3.66,
+              "FPR@W0.2": 8.2,
+              "FNR@W0.2": 2.61,
+              "WeightedErr": 3.73,
+              "FPR@95%TPR": 12.96
+            },
+            "part_glass": {
+              "FPR@F1max": 0.0,
+              "FNR@F1max": 20.69,
+              "FPR@W0.2": 34.0,
+              "FNR@W0.2": 3.45,
+              "WeightedErr": 9.56,
+              "FPR@95%TPR": 34.0
+            }
+          }
+        },
+        "4": {
+          "macro": {
+            "FPR@F1max": 11.9,
+            "FNR@F1max": 9.62,
+            "FPR@W0.2": 18.84,
+            "FNR@W0.2": 5.22,
+            "WeightedErr": 7.95,
+            "FPR@95%TPR": 31.08
+          },
+          "per_ds": {
+            "Visa": {
+              "FPR@F1max": 12.49,
+              "FNR@F1max": 9.83,
+              "FPR@W0.2": 24.6,
+              "FNR@W0.2": 3.92,
+              "WeightedErr": 8.05,
+              "FPR@95%TPR": 25.25
+            },
+            "BTAD": {
+              "FPR@F1max": 25.97,
+              "FNR@F1max": 4.65,
+              "FPR@W0.2": 18.81,
+              "FNR@W0.2": 3.87,
+              "WeightedErr": 6.86,
+              "FPR@95%TPR": 33.45
+            },
+            "MPDD": {
+              "FPR@F1max": 25.56,
+              "FNR@F1max": 6.39,
+              "FPR@W0.2": 43.47,
+              "FNR@W0.2": 0.72,
+              "WeightedErr": 9.27,
+              "FPR@95%TPR": 41.63
+            },
+            "SDD": {
+              "FPR@F1max": 0.7,
+              "FNR@F1max": 14.29,
+              "FPR@W0.2": 3.5,
+              "FNR@W0.2": 7.14,
+              "WeightedErr": 6.41,
+              "FPR@95%TPR": 18.88
+            },
+            "DTD": {
+              "FPR@F1max": 6.67,
+              "FNR@F1max": 1.88,
+              "FPR@W0.2": 6.67,
+              "FNR@W0.2": 1.88,
+              "WeightedErr": 2.84,
+              "FPR@95%TPR": 9.27
+            },
+            "part_glass": {
+              "FPR@F1max": 0.0,
+              "FNR@F1max": 20.69,
+              "FPR@W0.2": 16.0,
+              "FNR@W0.2": 13.79,
+              "WeightedErr": 14.23,
+              "FPR@95%TPR": 58.0
+            }
+          }
+        }
+      },
+      "DINO_only": {
+        "1": {
+          "macro": {
+            "FPR@F1max": 16.63,
+            "FNR@F1max": 6.2,
+            "FPR@W0.2": 18.09,
+            "FNR@W0.2": 2.85,
+            "WeightedErr": 5.9,
+            "FPR@95%TPR": 23.43
+          },
+          "per_ds": {
+            "Visa": {
+              "FPR@F1max": 19.81,
+              "FNR@F1max": 8.0,
+              "FPR@W0.2": 34.55,
+              "FNR@W0.2": 2.58,
+              "WeightedErr": 8.98,
+              "FPR@95%TPR": 31.32
+            },
+            "BTAD": {
+              "FPR@F1max": 34.23,
+              "FNR@F1max": 0.17,
+              "FPR@W0.2": 10.9,
+              "FNR@W0.2": 4.67,
+              "WeightedErr": 5.91,
+              "FPR@95%TPR": 26.92
+            },
+            "MPDD": {
+              "FPR@F1max": 39.21,
+              "FNR@F1max": 4.93,
+              "FPR@W0.2": 47.02,
+              "FNR@W0.2": 1.67,
+              "WeightedErr": 10.74,
+              "FPR@95%TPR": 48.65
+            },
+            "SDD": {
+              "FPR@F1max": 3.15,
+              "FNR@F1max": 12.5,
+              "FPR@W0.2": 4.9,
+              "FNR@W0.2": 7.14,
+              "WeightedErr": 6.69,
+              "FPR@95%TPR": 27.62
+            },
+            "DTD": {
+              "FPR@F1max": 3.38,
+              "FNR@F1max": 1.26,
+              "FPR@W0.2": 4.2,
+              "FNR@W0.2": 1.05,
+              "WeightedErr": 1.68,
+              "FPR@95%TPR": 3.09
+            },
+            "part_glass": {
+              "FPR@F1max": 0.0,
+              "FNR@F1max": 10.34,
+              "FPR@W0.2": 7.0,
+              "FNR@W0.2": 0.0,
+              "WeightedErr": 1.4,
+              "FPR@95%TPR": 3.0
+            }
+          }
+        },
+        "2": {
+          "macro": {
+            "FPR@F1max": 13.54,
+            "FNR@F1max": 8.03,
+            "FPR@W0.2": 21.98,
+            "FNR@W0.2": 1.52,
+            "WeightedErr": 5.61,
+            "FPR@95%TPR": 20.66
+          },
+          "per_ds": {
+            "Visa": {
+              "FPR@F1max": 16.51,
+              "FNR@F1max": 6.75,
+              "FPR@W0.2": 29.41,
+              "FNR@W0.2": 2.17,
+              "WeightedErr": 7.61,
+              "FPR@95%TPR": 24.78
+            },
+            "BTAD": {
+              "FPR@F1max": 30.73,
+              "FNR@F1max": 0.98,
+              "FPR@W0.2": 10.03,
+              "FNR@W0.2": 3.5,
+              "WeightedErr": 4.81,
+              "FPR@95%TPR": 22.95
+            },
+            "MPDD": {
+              "FPR@F1max": 29.94,
+              "FNR@F1max": 6.23,
+              "FPR@W0.2": 42.68,
+              "FNR@W0.2": 0.95,
+              "WeightedErr": 9.3,
+              "FPR@95%TPR": 41.39
+            },
+            "SDD": {
+              "FPR@F1max": 2.45,
+              "FNR@F1max": 8.93,
+              "FPR@W0.2": 20.98,
+              "FNR@W0.2": 1.79,
+              "WeightedErr": 5.62,
+              "FPR@95%TPR": 20.63
+            },
+            "DTD": {
+              "FPR@F1max": 1.64,
+              "FNR@F1max": 1.15,
+              "FPR@W0.2": 2.79,
+              "FNR@W0.2": 0.73,
+              "WeightedErr": 1.14,
+              "FPR@95%TPR": 1.21
+            },
+            "part_glass": {
+              "FPR@F1max": 0.0,
+              "FNR@F1max": 24.14,
+              "FPR@W0.2": 26.0,
+              "FNR@W0.2": 0.0,
+              "WeightedErr": 5.2,
+              "FPR@95%TPR": 13.0
+            }
+          }
+        },
+        "4": {
+          "macro": {
+            "FPR@F1max": 11.04,
+            "FNR@F1max": 6.62,
+            "FPR@W0.2": 16.49,
+            "FNR@W0.2": 1.47,
+            "WeightedErr": 4.48,
+            "FPR@95%TPR": 17.82
+          },
+          "per_ds": {
+            "Visa": {
+              "FPR@F1max": 15.01,
+              "FNR@F1max": 6.17,
+              "FPR@W0.2": 23.0,
+              "FNR@W0.2": 2.83,
+              "WeightedErr": 6.87,
+              "FPR@95%TPR": 22.04
+            },
+            "BTAD": {
+              "FPR@F1max": 22.39,
+              "FNR@F1max": 0.98,
+              "FPR@W0.2": 13.83,
+              "FNR@W0.2": 2.17,
+              "WeightedErr": 4.5,
+              "FPR@95%TPR": 22.39
+            },
+            "MPDD": {
+              "FPR@F1max": 25.12,
+              "FNR@F1max": 3.9,
+              "FPR@W0.2": 30.46,
+              "FNR@W0.2": 1.75,
+              "WeightedErr": 7.49,
+              "FPR@95%TPR": 34.63
+            },
+            "SDD": {
+              "FPR@F1max": 2.1,
+              "FNR@F1max": 10.71,
+              "FPR@W0.2": 18.88,
+              "FNR@W0.2": 1.79,
+              "WeightedErr": 5.2,
+              "FPR@95%TPR": 17.83
+            },
+            "DTD": {
+              "FPR@F1max": 1.6,
+              "FNR@F1max": 0.73,
+              "FPR@W0.2": 2.75,
+              "FNR@W0.2": 0.31,
+              "WeightedErr": 0.8,
+              "FPR@95%TPR": 1.05
+            },
+            "part_glass": {
+              "FPR@F1max": 0.0,
+              "FNR@F1max": 17.24,
+              "FPR@W0.2": 10.0,
+              "FNR@W0.2": 0.0,
+              "WeightedErr": 2.0,
+              "FPR@95%TPR": 9.0
+            }
+          }
+        }
+      },
+      "CARD (Ours)": {
+        "1": {
+          "macro": {
+            "FPR@F1max": 10.95,
+            "FNR@F1max": 8.09,
+            "FPR@W0.2": 19.0,
+            "FNR@W0.2": 2.33,
+            "WeightedErr": 5.66,
+            "FPR@95%TPR": 20.19
+          },
+          "per_ds": {
+            "Visa": {
+              "FPR@F1max": 12.54,
+              "FNR@F1max": 8.92,
+              "FPR@W0.2": 25.49,
+              "FNR@W0.2": 3.08,
+              "WeightedErr": 7.56,
+              "FPR@95%TPR": 24.12
+            },
+            "BTAD": {
+              "FPR@F1max": 18.19,
+              "FNR@F1max": 6.16,
+              "FPR@W0.2": 25.38,
+              "FNR@W0.2": 1.5,
+              "WeightedErr": 6.28,
+              "FPR@95%TPR": 21.63
+            },
+            "MPDD": {
+              "FPR@F1max": 31.64,
+              "FNR@F1max": 5.29,
+              "FPR@W0.2": 44.31,
+              "FNR@W0.2": 0.48,
+              "WeightedErr": 9.25,
+              "FPR@95%TPR": 41.74
+            },
+            "SDD": {
+              "FPR@F1max": 0.7,
+              "FNR@F1max": 16.07,
+              "FPR@W0.2": 5.59,
+              "FNR@W0.2": 7.14,
+              "WeightedErr": 6.83,
+              "FPR@95%TPR": 24.13
+            },
+            "DTD": {
+              "FPR@F1max": 2.62,
+              "FNR@F1max": 1.78,
+              "FPR@W0.2": 2.2,
+              "FNR@W0.2": 1.78,
+              "WeightedErr": 1.86,
+              "FPR@95%TPR": 4.53
+            },
+            "part_glass": {
+              "FPR@F1max": 0.0,
+              "FNR@F1max": 10.34,
+              "FPR@W0.2": 11.0,
+              "FNR@W0.2": 0.0,
+              "WeightedErr": 2.2,
+              "FPR@95%TPR": 5.0
+            }
+          }
+        },
+        "2": {
+          "macro": {
+            "FPR@F1max": 11.34,
+            "FNR@F1max": 7.58,
+            "FPR@W0.2": 20.94,
+            "FNR@W0.2": 2.27,
+            "WeightedErr": 6.01,
+            "FPR@95%TPR": 20.41
+          },
+          "per_ds": {
+            "Visa": {
+              "FPR@F1max": 12.49,
+              "FNR@F1max": 7.17,
+              "FPR@W0.2": 22.2,
+              "FNR@W0.2": 2.92,
+              "WeightedErr": 6.77,
+              "FPR@95%TPR": 20.77
+            },
+            "BTAD": {
+              "FPR@F1max": 25.89,
+              "FNR@F1max": 4.65,
+              "FPR@W0.2": 21.96,
+              "FNR@W0.2": 1.83,
+              "WeightedErr": 5.86,
+              "FPR@95%TPR": 20.42
+            },
+            "MPDD": {
+              "FPR@F1max": 25.8,
+              "FNR@F1max": 6.2,
+              "FPR@W0.2": 32.81,
+              "FNR@W0.2": 2.61,
+              "WeightedErr": 8.65,
+              "FPR@95%TPR": 37.47
+            },
+            "SDD": {
+              "FPR@F1max": 1.4,
+              "FNR@F1max": 12.5,
+              "FPR@W0.2": 25.87,
+              "FNR@W0.2": 1.79,
+              "WeightedErr": 6.6,
+              "FPR@95%TPR": 19.93
+            },
+            "DTD": {
+              "FPR@F1max": 2.48,
+              "FNR@F1max": 1.15,
+              "FPR@W0.2": 2.81,
+              "FNR@W0.2": 1.05,
+              "WeightedErr": 1.4,
+              "FPR@95%TPR": 3.88
+            },
+            "part_glass": {
+              "FPR@F1max": 0.0,
+              "FNR@F1max": 13.79,
+              "FPR@W0.2": 20.0,
+              "FNR@W0.2": 3.45,
+              "WeightedErr": 6.76,
+              "FPR@95%TPR": 20.0
+            }
+          }
+        },
+        "4": {
+          "macro": {
+            "FPR@F1max": 11.41,
+            "FNR@F1max": 7.3,
+            "FPR@W0.2": 15.79,
+            "FNR@W0.2": 3.42,
+            "WeightedErr": 5.89,
+            "FPR@95%TPR": 20.49
+          },
+          "per_ds": {
+            "Visa": {
+              "FPR@F1max": 11.94,
+              "FNR@F1max": 6.83,
+              "FPR@W0.2": 21.47,
+              "FNR@W0.2": 2.75,
+              "WeightedErr": 6.49,
+              "FPR@95%TPR": 21.23
+            },
+            "BTAD": {
+              "FPR@F1max": 30.01,
+              "FNR@F1max": 3.12,
+              "FPR@W0.2": 18.62,
+              "FNR@W0.2": 2.51,
+              "WeightedErr": 5.73,
+              "FPR@95%TPR": 17.48
+            },
+            "MPDD": {
+              "FPR@F1max": 23.42,
+              "FNR@F1max": 4.95,
+              "FPR@W0.2": 28.25,
+              "FNR@W0.2": 2.14,
+              "WeightedErr": 7.36,
+              "FPR@95%TPR": 32.75
+            },
+            "SDD": {
+              "FPR@F1max": 1.75,
+              "FNR@F1max": 10.71,
+              "FPR@W0.2": 8.74,
+              "FNR@W0.2": 5.36,
+              "WeightedErr": 6.03,
+              "FPR@95%TPR": 18.18
+            },
+            "DTD": {
+              "FPR@F1max": 1.32,
+              "FNR@F1max": 0.94,
+              "FPR@W0.2": 1.65,
+              "FNR@W0.2": 0.84,
+              "WeightedErr": 1.0,
+              "FPR@95%TPR": 1.32
+            },
+            "part_glass": {
+              "FPR@F1max": 0.0,
+              "FNR@F1max": 17.24,
+              "FPR@W0.2": 16.0,
+              "FNR@W0.2": 6.9,
+              "WeightedErr": 8.72,
+              "FPR@95%TPR": 32.0
+            }
+          }
+        }
+      },
+      "CARD-Lite (Ours)": {
+        "1": {
+          "macro": {
+            "FPR@F1max": 11.99,
+            "FNR@F1max": 7.39,
+            "FPR@W0.2": 18.16,
+            "FNR@W0.2": 2.01,
+            "WeightedErr": 5.24,
+            "FPR@95%TPR": 19.25
+          },
+          "per_ds": {
+            "Visa": {
+              "FPR@F1max": 12.27,
+              "FNR@F1max": 8.42,
+              "FPR@W0.2": 25.49,
+              "FNR@W0.2": 2.92,
+              "WeightedErr": 7.43,
+              "FPR@95%TPR": 23.38
+            },
+            "BTAD": {
+              "FPR@F1max": 26.2,
+              "FNR@F1max": 4.61,
+              "FPR@W0.2": 21.71,
+              "FNR@W0.2": 2.17,
+              "WeightedErr": 6.08,
+              "FPR@95%TPR": 21.06
+            },
+            "MPDD": {
+              "FPR@F1max": 29.43,
+              "FNR@F1max": 9.12,
+              "FPR@W0.2": 46.79,
+              "FNR@W0.2": 0.57,
+              "WeightedErr": 9.81,
+              "FPR@95%TPR": 44.64
+            },
+            "SDD": {
+              "FPR@F1max": 2.1,
+              "FNR@F1max": 10.71,
+              "FPR@W0.2": 7.69,
+              "FNR@W0.2": 5.36,
+              "WeightedErr": 5.82,
+              "FPR@95%TPR": 20.98
+            },
+            "DTD": {
+              "FPR@F1max": 0.93,
+              "FNR@F1max": 1.15,
+              "FPR@W0.2": 1.25,
+              "FNR@W0.2": 1.04,
+              "WeightedErr": 1.09,
+              "FPR@95%TPR": 0.46
+            },
+            "part_glass": {
+              "FPR@F1max": 1.0,
+              "FNR@F1max": 10.34,
+              "FPR@W0.2": 6.0,
+              "FNR@W0.2": 0.0,
+              "WeightedErr": 1.2,
+              "FPR@95%TPR": 5.0
+            }
+          }
+        },
+        "2": {
+          "macro": {
+            "FPR@F1max": 11.68,
+            "FNR@F1max": 7.56,
+            "FPR@W0.2": 19.69,
+            "FNR@W0.2": 2.44,
+            "WeightedErr": 5.89,
+            "FPR@95%TPR": 20.9
+          },
+          "per_ds": {
+            "Visa": {
+              "FPR@F1max": 12.35,
+              "FNR@F1max": 6.58,
+              "FPR@W0.2": 18.71,
+              "FNR@W0.2": 3.75,
+              "WeightedErr": 6.74,
+              "FPR@95%TPR": 19.97
+            },
+            "BTAD": {
+              "FPR@F1max": 25.09,
+              "FNR@F1max": 3.29,
+              "FPR@W0.2": 24.64,
+              "FNR@W0.2": 1.01,
+              "WeightedErr": 5.74,
+              "FPR@95%TPR": 22.17
+            },
+            "MPDD": {
+              "FPR@F1max": 29.45,
+              "FNR@F1max": 6.67,
+              "FPR@W0.2": 41.88,
+              "FNR@W0.2": 0.57,
+              "WeightedErr": 8.83,
+              "FPR@95%TPR": 39.17
+            },
+            "SDD": {
+              "FPR@F1max": 1.75,
+              "FNR@F1max": 10.71,
+              "FPR@W0.2": 6.29,
+              "FNR@W0.2": 5.36,
+              "WeightedErr": 5.54,
+              "FPR@95%TPR": 19.23
+            },
+            "DTD": {
+              "FPR@F1max": 1.44,
+              "FNR@F1max": 0.84,
+              "FPR@W0.2": 2.6,
+              "FNR@W0.2": 0.52,
+              "WeightedErr": 0.94,
+              "FPR@95%TPR": 0.86
+            },
+            "part_glass": {
+              "FPR@F1max": 0.0,
+              "FNR@F1max": 17.24,
+              "FPR@W0.2": 24.0,
+              "FNR@W0.2": 3.45,
+              "WeightedErr": 7.56,
+              "FPR@95%TPR": 24.0
+            }
+          }
+        },
+        "4": {
+          "macro": {
+            "FPR@F1max": 10.35,
+            "FNR@F1max": 7.51,
+            "FPR@W0.2": 17.91,
+            "FNR@W0.2": 1.93,
+            "WeightedErr": 5.12,
+            "FPR@95%TPR": 18.52
+          },
+          "per_ds": {
+            "Visa": {
+              "FPR@F1max": 9.29,
+              "FNR@F1max": 8.17,
+              "FPR@W0.2": 20.11,
+              "FNR@W0.2": 2.83,
+              "WeightedErr": 6.29,
+              "FPR@95%TPR": 19.36
+            },
+            "BTAD": {
+              "FPR@F1max": 25.72,
+              "FNR@F1max": 3.29,
+              "FPR@W0.2": 14.94,
+              "FNR@W0.2": 2.51,
+              "WeightedErr": 5.0,
+              "FPR@95%TPR": 15.89
+            },
+            "MPDD": {
+              "FPR@F1max": 25.45,
+              "FNR@F1max": 4.59,
+              "FPR@W0.2": 37.16,
+              "FNR@W0.2": 0.24,
+              "WeightedErr": 7.62,
+              "FPR@95%TPR": 33.29
+            },
+            "SDD": {
+              "FPR@F1max": 1.4,
+              "FNR@F1max": 10.71,
+              "FPR@W0.2": 4.55,
+              "FNR@W0.2": 5.36,
+              "WeightedErr": 5.19,
+              "FPR@95%TPR": 19.23
+            },
+            "DTD": {
+              "FPR@F1max": 0.23,
+              "FNR@F1max": 1.05,
+              "FPR@W0.2": 1.69,
+              "FNR@W0.2": 0.63,
+              "WeightedErr": 0.84,
+              "FPR@95%TPR": 1.38
+            },
+            "part_glass": {
+              "FPR@F1max": 0.0,
+              "FNR@F1max": 17.24,
+              "FPR@W0.2": 29.0,
+              "FNR@W0.2": 0.0,
+              "WeightedErr": 5.8,
+              "FPR@95%TPR": 22.0
+            }
+          }
+        }
+      }
+    },
+    "part_glass_cm": {
+      "AdaptCLIP (A)": {
+        "1": {
+          "FPR@F1max": 0.0,
+          "FNR@F1max": 27.586206896551722,
+          "FPR@W0.2": 85.0,
+          "FNR@W0.2": 0.0,
+          "WeightedErr": 17.0,
+          "FPR@95%TPR": 77.0,
+          "cm_F1max": {
+            "TP": 21,
+            "FN": 8,
+            "FP": 0,
+            "TN": 100
+          },
+          "cm_W0.2": {
+            "TP": 29,
+            "FN": 0,
+            "FP": 85,
+            "TN": 15
+          },
+          "cm_95TPR": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 77,
+            "TN": 23
+          }
+        },
+        "2": {
+          "FPR@F1max": 0.0,
+          "FNR@F1max": 34.48275862068966,
+          "FPR@W0.2": 100.0,
+          "FNR@W0.2": 0.0,
+          "WeightedErr": 20.0,
+          "FPR@95%TPR": 88.0,
+          "cm_F1max": {
+            "TP": 19,
+            "FN": 10,
+            "FP": 0,
+            "TN": 100
+          },
+          "cm_W0.2": {
+            "TP": 29,
+            "FN": 0,
+            "FP": 100,
+            "TN": 0
+          },
+          "cm_95TPR": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 88,
+            "TN": 12
+          }
+        },
+        "4": {
+          "FPR@F1max": 0.0,
+          "FNR@F1max": 34.48275862068966,
+          "FPR@W0.2": 76.0,
+          "FNR@W0.2": 3.4482758620689653,
+          "WeightedErr": 17.958620689655174,
+          "FPR@95%TPR": 76.0,
+          "cm_F1max": {
+            "TP": 19,
+            "FN": 10,
+            "FP": 0,
+            "TN": 100
+          },
+          "cm_W0.2": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 76,
+            "TN": 24
+          },
+          "cm_95TPR": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 76,
+            "TN": 24
+          }
+        }
+      },
+      "Q (+双输出)": {
+        "1": {
+          "FPR@F1max": 0.0,
+          "FNR@F1max": 24.137931034482758,
+          "FPR@W0.2": 49.0,
+          "FNR@W0.2": 6.896551724137931,
+          "WeightedErr": 15.317241379310346,
+          "FPR@95%TPR": 89.0,
+          "cm_F1max": {
+            "TP": 22,
+            "FN": 7,
+            "FP": 0,
+            "TN": 100
+          },
+          "cm_W0.2": {
+            "TP": 27,
+            "FN": 2,
+            "FP": 49,
+            "TN": 51
+          },
+          "cm_95TPR": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 89,
+            "TN": 11
+          }
+        },
+        "2": {
+          "FPR@F1max": 0.0,
+          "FNR@F1max": 27.586206896551722,
+          "FPR@W0.2": 49.0,
+          "FNR@W0.2": 10.344827586206897,
+          "WeightedErr": 18.075862068965517,
+          "FPR@95%TPR": 86.0,
+          "cm_F1max": {
+            "TP": 21,
+            "FN": 8,
+            "FP": 0,
+            "TN": 100
+          },
+          "cm_W0.2": {
+            "TP": 26,
+            "FN": 3,
+            "FP": 49,
+            "TN": 51
+          },
+          "cm_95TPR": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 86,
+            "TN": 14
+          }
+        },
+        "4": {
+          "FPR@F1max": 0.0,
+          "FNR@F1max": 27.586206896551722,
+          "FPR@W0.2": 26.0,
+          "FNR@W0.2": 13.793103448275861,
+          "WeightedErr": 16.23448275862069,
+          "FPR@95%TPR": 97.0,
+          "cm_F1max": {
+            "TP": 21,
+            "FN": 8,
+            "FP": 0,
+            "TN": 100
+          },
+          "cm_W0.2": {
+            "TP": 25,
+            "FN": 4,
+            "FP": 26,
+            "TN": 74
+          },
+          "cm_95TPR": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 97,
+            "TN": 3
+          }
+        }
+      },
+      "T (+D4/HFlip)": {
+        "1": {
+          "FPR@F1max": 0.0,
+          "FNR@F1max": 13.793103448275861,
+          "FPR@W0.2": 24.0,
+          "FNR@W0.2": 0.0,
+          "WeightedErr": 4.8,
+          "FPR@95%TPR": 17.0,
+          "cm_F1max": {
+            "TP": 25,
+            "FN": 4,
+            "FP": 0,
+            "TN": 100
+          },
+          "cm_W0.2": {
+            "TP": 29,
+            "FN": 0,
+            "FP": 24,
+            "TN": 76
+          },
+          "cm_95TPR": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 17,
+            "TN": 83
+          }
+        },
+        "2": {
+          "FPR@F1max": 0.0,
+          "FNR@F1max": 20.689655172413794,
+          "FPR@W0.2": 34.0,
+          "FNR@W0.2": 3.4482758620689653,
+          "WeightedErr": 9.558620689655173,
+          "FPR@95%TPR": 34.0,
+          "cm_F1max": {
+            "TP": 23,
+            "FN": 6,
+            "FP": 0,
+            "TN": 100
+          },
+          "cm_W0.2": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 34,
+            "TN": 66
+          },
+          "cm_95TPR": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 34,
+            "TN": 66
+          }
+        },
+        "4": {
+          "FPR@F1max": 0.0,
+          "FNR@F1max": 20.689655172413794,
+          "FPR@W0.2": 16.0,
+          "FNR@W0.2": 13.793103448275861,
+          "WeightedErr": 14.23448275862069,
+          "FPR@95%TPR": 57.99999999999999,
+          "cm_F1max": {
+            "TP": 23,
+            "FN": 6,
+            "FP": 0,
+            "TN": 100
+          },
+          "cm_W0.2": {
+            "TP": 25,
+            "FN": 4,
+            "FP": 16,
+            "TN": 84
+          },
+          "cm_95TPR": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 58,
+            "TN": 42
+          }
+        }
+      },
+      "DINO_only": {
+        "1": {
+          "FPR@F1max": 0.0,
+          "FNR@F1max": 10.344827586206897,
+          "FPR@W0.2": 7.000000000000001,
+          "FNR@W0.2": 0.0,
+          "WeightedErr": 1.4000000000000001,
+          "FPR@95%TPR": 3.0,
+          "cm_F1max": {
+            "TP": 26,
+            "FN": 3,
+            "FP": 0,
+            "TN": 100
+          },
+          "cm_W0.2": {
+            "TP": 29,
+            "FN": 0,
+            "FP": 7,
+            "TN": 93
+          },
+          "cm_95TPR": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 3,
+            "TN": 97
+          }
+        },
+        "2": {
+          "FPR@F1max": 0.0,
+          "FNR@F1max": 24.137931034482758,
+          "FPR@W0.2": 26.0,
+          "FNR@W0.2": 0.0,
+          "WeightedErr": 5.2,
+          "FPR@95%TPR": 13.0,
+          "cm_F1max": {
+            "TP": 22,
+            "FN": 7,
+            "FP": 0,
+            "TN": 100
+          },
+          "cm_W0.2": {
+            "TP": 29,
+            "FN": 0,
+            "FP": 26,
+            "TN": 74
+          },
+          "cm_95TPR": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 13,
+            "TN": 87
+          }
+        },
+        "4": {
+          "FPR@F1max": 0.0,
+          "FNR@F1max": 17.24137931034483,
+          "FPR@W0.2": 10.0,
+          "FNR@W0.2": 0.0,
+          "WeightedErr": 2.0000000000000004,
+          "FPR@95%TPR": 9.0,
+          "cm_F1max": {
+            "TP": 24,
+            "FN": 5,
+            "FP": 0,
+            "TN": 100
+          },
+          "cm_W0.2": {
+            "TP": 29,
+            "FN": 0,
+            "FP": 10,
+            "TN": 90
+          },
+          "cm_95TPR": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 9,
+            "TN": 91
+          }
+        }
+      },
+      "CARD (Ours)": {
+        "1": {
+          "FPR@F1max": 0.0,
+          "FNR@F1max": 10.344827586206897,
+          "FPR@W0.2": 11.0,
+          "FNR@W0.2": 0.0,
+          "WeightedErr": 2.2,
+          "FPR@95%TPR": 5.0,
+          "cm_F1max": {
+            "TP": 26,
+            "FN": 3,
+            "FP": 0,
+            "TN": 100
+          },
+          "cm_W0.2": {
+            "TP": 29,
+            "FN": 0,
+            "FP": 11,
+            "TN": 89
+          },
+          "cm_95TPR": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 5,
+            "TN": 95
+          }
+        },
+        "2": {
+          "FPR@F1max": 0.0,
+          "FNR@F1max": 13.793103448275861,
+          "FPR@W0.2": 20.0,
+          "FNR@W0.2": 3.4482758620689653,
+          "WeightedErr": 6.7586206896551735,
+          "FPR@95%TPR": 20.0,
+          "cm_F1max": {
+            "TP": 25,
+            "FN": 4,
+            "FP": 0,
+            "TN": 100
+          },
+          "cm_W0.2": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 20,
+            "TN": 80
+          },
+          "cm_95TPR": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 20,
+            "TN": 80
+          }
+        },
+        "4": {
+          "FPR@F1max": 0.0,
+          "FNR@F1max": 17.24137931034483,
+          "FPR@W0.2": 16.0,
+          "FNR@W0.2": 6.896551724137931,
+          "WeightedErr": 8.717241379310344,
+          "FPR@95%TPR": 32.0,
+          "cm_F1max": {
+            "TP": 24,
+            "FN": 5,
+            "FP": 0,
+            "TN": 100
+          },
+          "cm_W0.2": {
+            "TP": 27,
+            "FN": 2,
+            "FP": 16,
+            "TN": 84
+          },
+          "cm_95TPR": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 32,
+            "TN": 68
+          }
+        }
+      },
+      "CARD-Lite (Ours)": {
+        "1": {
+          "FPR@F1max": 1.0,
+          "FNR@F1max": 10.344827586206897,
+          "FPR@W0.2": 6.0,
+          "FNR@W0.2": 0.0,
+          "WeightedErr": 1.2,
+          "FPR@95%TPR": 5.0,
+          "cm_F1max": {
+            "TP": 26,
+            "FN": 3,
+            "FP": 1,
+            "TN": 99
+          },
+          "cm_W0.2": {
+            "TP": 29,
+            "FN": 0,
+            "FP": 6,
+            "TN": 94
+          },
+          "cm_95TPR": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 5,
+            "TN": 95
+          }
+        },
+        "2": {
+          "FPR@F1max": 0.0,
+          "FNR@F1max": 17.24137931034483,
+          "FPR@W0.2": 24.0,
+          "FNR@W0.2": 3.4482758620689653,
+          "WeightedErr": 7.558620689655172,
+          "FPR@95%TPR": 24.0,
+          "cm_F1max": {
+            "TP": 24,
+            "FN": 5,
+            "FP": 0,
+            "TN": 100
+          },
+          "cm_W0.2": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 24,
+            "TN": 76
+          },
+          "cm_95TPR": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 24,
+            "TN": 76
+          }
+        },
+        "4": {
+          "FPR@F1max": 0.0,
+          "FNR@F1max": 17.24137931034483,
+          "FPR@W0.2": 28.999999999999996,
+          "FNR@W0.2": 0.0,
+          "WeightedErr": 5.8,
+          "FPR@95%TPR": 22.0,
+          "cm_F1max": {
+            "TP": 24,
+            "FN": 5,
+            "FP": 0,
+            "TN": 100
+          },
+          "cm_W0.2": {
+            "TP": 29,
+            "FN": 0,
+            "FP": 29,
+            "TN": 71
+          },
+          "cm_95TPR": {
+            "TP": 28,
+            "FN": 1,
+            "FP": 22,
+            "TN": 78
+          }
+        }
+      }
+    }
+  },
+  "plan_b_3seed_7ds_macro": {
+    "1": {
+      "WinCLIP+": {
+        "n_datasets": 7,
+        "datasets": [
+          "mvtec",
+          "Visa",
+          "BTAD",
+          "MPDD",
+          "SDD",
+          "DTD",
+          "part_glass"
+        ],
+        "I-AUROC": {
+          "mean": 86.9329,
+          "std": 1.0177,
+          "fmt": "86.9 ± 1.0"
+        },
+        "FPR@F1max": {
+          "mean": 25.6175,
+          "std": 1.4223,
+          "fmt": "25.6 ± 1.4"
+        },
+        "FNR@F1max": {
+          "mean": 9.9551,
+          "std": 0.3575,
+          "fmt": "10.0 ± 0.4"
+        },
+        "FPR@W0.2": {
+          "mean": 33.0799,
+          "std": 1.76,
+          "fmt": "33.1 ± 1.8"
+        },
+        "FNR@W0.2": {
+          "mean": 4.5359,
+          "std": 0.4694,
+          "fmt": "4.5 ± 0.5"
+        },
+        "WeightedErr": {
+          "mean": 10.2447,
+          "std": 0.0704,
+          "fmt": "10.2 ± 0.1"
+        },
+        "FPR@95%TPR": {
+          "mean": 52.8678,
+          "std": 3.7717,
+          "fmt": "52.9 ± 3.8"
+        }
+      },
+      "AdaptCLIP": {
+        "n_datasets": 7,
+        "datasets": [
+          "mvtec",
+          "Visa",
+          "BTAD",
+          "MPDD",
+          "SDD",
+          "DTD",
+          "part_glass"
+        ],
+        "I-AUROC": {
+          "mean": 91.3955,
+          "std": 0.6436,
+          "fmt": "91.4 ± 0.6"
+        },
+        "FPR@F1max": {
+          "mean": 16.2249,
+          "std": 0.8687,
+          "fmt": "16.2 ± 0.9"
+        },
+        "FNR@F1max": {
+          "mean": 10.5869,
+          "std": 0.8107,
+          "fmt": "10.6 ± 0.8"
+        },
+        "FPR@W0.2": {
+          "mean": 34.1465,
+          "std": 1.3427,
+          "fmt": "34.1 ± 1.3"
+        },
+        "FNR@W0.2": {
+          "mean": 3.1044,
+          "std": 0.0749,
+          "fmt": "3.1 ± 0.1"
+        },
+        "WeightedErr": {
+          "mean": 9.3128,
+          "std": 0.3278,
+          "fmt": "9.3 ± 0.3"
+        },
+        "FPR@95%TPR": {
+          "mean": 39.547,
+          "std": 1.2184,
+          "fmt": "39.5 ± 1.2"
+        }
+      },
+      "AnomalyDINO": {
+        "n_datasets": 7,
+        "datasets": [
+          "mvtec",
+          "Visa",
+          "BTAD",
+          "MPDD",
+          "SDD",
+          "DTD",
+          "part_glass"
+        ],
+        "I-AUROC": {
+          "mean": 91.7457,
+          "std": 0.8932,
+          "fmt": "91.7 ± 0.9"
+        },
+        "FPR@F1max": {
+          "mean": 18.2871,
+          "std": 1.6972,
+          "fmt": "18.3 ± 1.7"
+        },
+        "FNR@F1max": {
+          "mean": 9.0254,
+          "std": 1.4283,
+          "fmt": "9.0 ± 1.4"
+        },
+        "FPR@W0.2": {
+          "mean": 26.883,
+          "std": 4.7213,
+          "fmt": "26.9 ± 4.7"
+        },
+        "FNR@W0.2": {
+          "mean": 2.9493,
+          "std": 0.6618,
+          "fmt": "2.9 ± 0.7"
+        },
+        "WeightedErr": {
+          "mean": 7.7361,
+          "std": 0.4869,
+          "fmt": "7.7 ± 0.5"
+        },
+        "FPR@95%TPR": {
+          "mean": 31.6227,
+          "std": 1.3623,
+          "fmt": "31.6 ± 1.4"
+        }
+      },
+      "FoundAD": {
+        "n_datasets": 7,
+        "datasets": [
+          "mvtec",
+          "Visa",
+          "BTAD",
+          "MPDD",
+          "SDD",
+          "DTD",
+          "part_glass"
+        ],
+        "I-AUROC": {
+          "mean": 91.8599,
+          "std": 1.8375,
+          "fmt": "91.9 ± 1.8"
+        },
+        "FPR@F1max": {
+          "mean": 16.6829,
+          "std": 1.6995,
+          "fmt": "16.7 ± 1.7"
+        },
+        "FNR@F1max": {
+          "mean": 10.5122,
+          "std": 1.5062,
+          "fmt": "10.5 ± 1.5"
+        },
+        "FPR@W0.2": {
+          "mean": 26.6514,
+          "std": 5.9687,
+          "fmt": "26.7 ± 6.0"
+        },
+        "FNR@W0.2": {
+          "mean": 2.6056,
+          "std": 0.8247,
+          "fmt": "2.6 ± 0.8"
+        },
+        "WeightedErr": {
+          "mean": 7.4147,
+          "std": 0.5394,
+          "fmt": "7.4 ± 0.5"
+        },
+        "FPR@95%TPR": {
+          "mean": 27.6809,
+          "std": 2.573,
+          "fmt": "27.7 ± 2.6"
+        }
+      },
+      "CARD": {
+        "n_datasets": 7,
+        "datasets": [
+          "mvtec",
+          "Visa",
+          "BTAD",
+          "MPDD",
+          "SDD",
+          "DTD",
+          "part_glass"
+        ],
+        "I-AUROC": {
+          "mean": 95.3475,
+          "std": 0.4893,
+          "fmt": "95.3 ± 0.5"
+        },
+        "FPR@F1max": {
+          "mean": 11.7759,
+          "std": 0.641,
+          "fmt": "11.8 ± 0.6"
+        },
+        "FNR@F1max": {
+          "mean": 6.3369,
+          "std": 0.8112,
+          "fmt": "6.3 ± 0.8"
+        },
+        "FPR@W0.2": {
+          "mean": 16.7486,
+          "std": 2.4341,
+          "fmt": "16.7 ± 2.4"
+        },
+        "FNR@W0.2": {
+          "mean": 2.8381,
+          "std": 0.664,
+          "fmt": "2.8 ± 0.7"
+        },
+        "WeightedErr": {
+          "mean": 5.6202,
+          "std": 0.2734,
+          "fmt": "5.6 ± 0.3"
+        },
+        "FPR@95%TPR": {
+          "mean": 20.175,
+          "std": 0.9992,
+          "fmt": "20.2 ± 1.0"
+        }
+      },
+      "CARD-Lite": {
+        "n_datasets": 7,
+        "datasets": [
+          "mvtec",
+          "Visa",
+          "BTAD",
+          "MPDD",
+          "SDD",
+          "DTD",
+          "part_glass"
+        ],
+        "I-AUROC": {
+          "mean": 95.4627,
+          "std": 0.4494,
+          "fmt": "95.5 ± 0.4"
+        },
+        "FPR@F1max": {
+          "mean": 11.844,
+          "std": 0.5633,
+          "fmt": "11.8 ± 0.6"
+        },
+        "FNR@F1max": {
+          "mean": 6.1366,
+          "std": 0.6458,
+          "fmt": "6.1 ± 0.6"
+        },
+        "FPR@W0.2": {
+          "mean": 17.6749,
+          "std": 0.3459,
+          "fmt": "17.7 ± 0.3"
+        },
+        "FNR@W0.2": {
+          "mean": 2.0999,
+          "std": 0.1378,
+          "fmt": "2.1 ± 0.1"
+        },
+        "WeightedErr": {
+          "mean": 5.2149,
+          "std": 0.1614,
+          "fmt": "5.2 ± 0.2"
+        },
+        "FPR@95%TPR": {
+          "mean": 18.2999,
+          "std": 1.9576,
+          "fmt": "18.3 ± 2.0"
+        }
+      }
+    },
+    "2": {
+      "WinCLIP+": {
+        "n_datasets": 7,
+        "datasets": [
+          "mvtec",
+          "Visa",
+          "BTAD",
+          "MPDD",
+          "SDD",
+          "DTD",
+          "part_glass"
+        ],
+        "I-AUROC": {
+          "mean": 87.5112,
+          "std": 0.684,
+          "fmt": "87.5 ± 0.7"
+        },
+        "FPR@F1max": {
+          "mean": 23.2406,
+          "std": 0.3216,
+          "fmt": "23.2 ± 0.3"
+        },
+        "FNR@F1max": {
+          "mean": 10.6297,
+          "std": 0.8584,
+          "fmt": "10.6 ± 0.9"
+        },
+        "FPR@W0.2": {
+          "mean": 31.9252,
+          "std": 1.5105,
+          "fmt": "31.9 ± 1.5"
+        },
+        "FNR@W0.2": {
+          "mean": 4.266,
+          "std": 0.2228,
+          "fmt": "4.3 ± 0.2"
+        },
+        "WeightedErr": {
+          "mean": 9.7979,
+          "std": 0.3148,
+          "fmt": "9.8 ± 0.3"
+        },
+        "FPR@95%TPR": {
+          "mean": 53.0977,
+          "std": 2.0793,
+          "fmt": "53.1 ± 2.1"
+        }
+      },
+      "AdaptCLIP": {
+        "n_datasets": 7,
+        "datasets": [
+          "mvtec",
+          "Visa",
+          "BTAD",
+          "MPDD",
+          "SDD",
+          "DTD",
+          "part_glass"
+        ],
+        "I-AUROC": {
+          "mean": 91.1355,
+          "std": 0.4209,
+          "fmt": "91.1 ± 0.4"
+        },
+        "FPR@F1max": {
+          "mean": 14.8856,
+          "std": 1.3041,
+          "fmt": "14.9 ± 1.3"
+        },
+        "FNR@F1max": {
+          "mean": 10.7644,
+          "std": 1.3261,
+          "fmt": "10.8 ± 1.3"
+        },
+        "FPR@W0.2": {
+          "mean": 33.6517,
+          "std": 3.9373,
+          "fmt": "33.7 ± 3.9"
+        },
+        "FNR@W0.2": {
+          "mean": 3.4324,
+          "std": 0.6247,
+          "fmt": "3.4 ± 0.6"
+        },
+        "WeightedErr": {
+          "mean": 9.4763,
+          "std": 0.3172,
+          "fmt": "9.5 ± 0.3"
+        },
+        "FPR@95%TPR": {
+          "mean": 38.5876,
+          "std": 1.8594,
+          "fmt": "38.6 ± 1.9"
+        }
+      },
+      "AnomalyDINO": {
+        "n_datasets": 7,
+        "datasets": [
+          "mvtec",
+          "Visa",
+          "BTAD",
+          "MPDD",
+          "SDD",
+          "DTD",
+          "part_glass"
+        ],
+        "I-AUROC": {
+          "mean": 92.5597,
+          "std": 0.9854,
+          "fmt": "92.6 ± 1.0"
+        },
+        "FPR@F1max": {
+          "mean": 16.4771,
+          "std": 1.5754,
+          "fmt": "16.5 ± 1.6"
+        },
+        "FNR@F1max": {
+          "mean": 9.0627,
+          "std": 0.8463,
+          "fmt": "9.1 ± 0.8"
+        },
+        "FPR@W0.2": {
+          "mean": 25.5128,
+          "std": 1.8115,
+          "fmt": "25.5 ± 1.8"
+        },
+        "FNR@W0.2": {
+          "mean": 2.9485,
+          "std": 0.2653,
+          "fmt": "2.9 ± 0.3"
+        },
+        "WeightedErr": {
+          "mean": 7.4613,
+          "std": 0.3957,
+          "fmt": "7.5 ± 0.4"
+        },
+        "FPR@95%TPR": {
+          "mean": 30.6219,
+          "std": 1.4829,
+          "fmt": "30.6 ± 1.5"
+        }
+      },
+      "FoundAD": {
+        "n_datasets": 7,
+        "datasets": [
+          "mvtec",
+          "Visa",
+          "BTAD",
+          "MPDD",
+          "SDD",
+          "DTD",
+          "part_glass"
+        ],
+        "I-AUROC": {
+          "mean": 92.3642,
+          "std": 1.8965,
+          "fmt": "92.4 ± 1.9"
+        },
+        "FPR@F1max": {
+          "mean": 16.8071,
+          "std": 3.8806,
+          "fmt": "16.8 ± 3.9"
+        },
+        "FNR@F1max": {
+          "mean": 8.9154,
+          "std": 0.7943,
+          "fmt": "8.9 ± 0.8"
+        },
+        "FPR@W0.2": {
+          "mean": 28.2743,
+          "std": 4.0883,
+          "fmt": "28.3 ± 4.1"
+        },
+        "FNR@W0.2": {
+          "mean": 1.7714,
+          "std": 0.3361,
+          "fmt": "1.8 ± 0.3"
+        },
+        "WeightedErr": {
+          "mean": 7.072,
+          "std": 0.6036,
+          "fmt": "7.1 ± 0.6"
+        },
+        "FPR@95%TPR": {
+          "mean": 26.5075,
+          "std": 3.6927,
+          "fmt": "26.5 ± 3.7"
+        }
+      },
+      "CARD": {
+        "n_datasets": 7,
+        "datasets": [
+          "mvtec",
+          "Visa",
+          "BTAD",
+          "MPDD",
+          "SDD",
+          "DTD",
+          "part_glass"
+        ],
+        "I-AUROC": {
+          "mean": 95.2891,
+          "std": 0.7076,
+          "fmt": "95.3 ± 0.7"
+        },
+        "FPR@F1max": {
+          "mean": 11.1074,
+          "std": 0.3637,
+          "fmt": "11.1 ± 0.4"
+        },
+        "FNR@F1max": {
+          "mean": 7.1798,
+          "std": 0.7123,
+          "fmt": "7.2 ± 0.7"
+        },
+        "FPR@W0.2": {
+          "mean": 18.652,
+          "std": 1.5087,
+          "fmt": "18.7 ± 1.5"
+        },
+        "FNR@W0.2": {
+          "mean": 2.8765,
+          "std": 0.5696,
+          "fmt": "2.9 ± 0.6"
+        },
+        "WeightedErr": {
+          "mean": 6.0316,
+          "std": 0.5,
+          "fmt": "6.0 ± 0.5"
+        },
+        "FPR@95%TPR": {
+          "mean": 21.8344,
+          "std": 3.2983,
+          "fmt": "21.8 ± 3.3"
+        }
+      },
+      "CARD-Lite": {
+        "n_datasets": 7,
+        "datasets": [
+          "mvtec",
+          "Visa",
+          "BTAD",
+          "MPDD",
+          "SDD",
+          "DTD",
+          "part_glass"
+        ],
+        "I-AUROC": {
+          "mean": 95.2893,
+          "std": 0.6781,
+          "fmt": "95.3 ± 0.7"
+        },
+        "FPR@F1max": {
+          "mean": 10.787,
+          "std": 0.6664,
+          "fmt": "10.8 ± 0.7"
+        },
+        "FNR@F1max": {
+          "mean": 6.5917,
+          "std": 0.9165,
+          "fmt": "6.6 ± 0.9"
+        },
+        "FPR@W0.2": {
+          "mean": 18.0683,
+          "std": 1.762,
+          "fmt": "18.1 ± 1.8"
+        },
+        "FNR@W0.2": {
+          "mean": 2.6489,
+          "std": 0.2859,
+          "fmt": "2.6 ± 0.3"
+        },
+        "WeightedErr": {
+          "mean": 5.7328,
+          "std": 0.4721,
+          "fmt": "5.7 ± 0.5"
+        },
+        "FPR@95%TPR": {
+          "mean": 21.5131,
+          "std": 3.6073,
+          "fmt": "21.5 ± 3.6"
+        }
+      }
+    },
+    "4": {
+      "WinCLIP+": {
+        "n_datasets": 7,
+        "datasets": [
+          "mvtec",
+          "Visa",
+          "BTAD",
+          "MPDD",
+          "SDD",
+          "DTD",
+          "part_glass"
+        ],
+        "I-AUROC": {
+          "mean": 88.4913,
+          "std": 0.2548,
+          "fmt": "88.5 ± 0.3"
+        },
+        "FPR@F1max": {
+          "mean": 22.8657,
+          "std": 0.2901,
+          "fmt": "22.9 ± 0.3"
+        },
+        "FNR@F1max": {
+          "mean": 9.7348,
+          "std": 0.5249,
+          "fmt": "9.7 ± 0.5"
+        },
+        "FPR@W0.2": {
+          "mean": 30.5037,
+          "std": 0.2247,
+          "fmt": "30.5 ± 0.2"
+        },
+        "FNR@W0.2": {
+          "mean": 4.3736,
+          "std": 0.1247,
+          "fmt": "4.4 ± 0.1"
+        },
+        "WeightedErr": {
+          "mean": 9.5996,
+          "std": 0.0563,
+          "fmt": "9.6 ± 0.1"
+        },
+        "FPR@95%TPR": {
+          "mean": 51.8243,
+          "std": 1.6005,
+          "fmt": "51.8 ± 1.6"
+        }
+      },
+      "AdaptCLIP": {
+        "n_datasets": 7,
+        "datasets": [
+          "mvtec",
+          "Visa",
+          "BTAD",
+          "MPDD",
+          "SDD",
+          "DTD",
+          "part_glass"
+        ],
+        "I-AUROC": {
+          "mean": 92.5783,
+          "std": 0.1677,
+          "fmt": "92.6 ± 0.2"
+        },
+        "FPR@F1max": {
+          "mean": 13.5221,
+          "std": 1.3035,
+          "fmt": "13.5 ± 1.3"
+        },
+        "FNR@F1max": {
+          "mean": 10.4537,
+          "std": 1.6698,
+          "fmt": "10.5 ± 1.7"
+        },
+        "FPR@W0.2": {
+          "mean": 30.2075,
+          "std": 2.7273,
+          "fmt": "30.2 ± 2.7"
+        },
+        "FNR@W0.2": {
+          "mean": 3.2946,
+          "std": 0.0733,
+          "fmt": "3.3 ± 0.1"
+        },
+        "WeightedErr": {
+          "mean": 8.6772,
+          "std": 0.5081,
+          "fmt": "8.7 ± 0.5"
+        },
+        "FPR@95%TPR": {
+          "mean": 35.1527,
+          "std": 3.2658,
+          "fmt": "35.2 ± 3.3"
+        }
+      },
+      "AnomalyDINO": {
+        "n_datasets": 7,
+        "datasets": [
+          "mvtec",
+          "Visa",
+          "BTAD",
+          "MPDD",
+          "SDD",
+          "DTD",
+          "part_glass"
+        ],
+        "I-AUROC": {
+          "mean": 94.1295,
+          "std": 0.3036,
+          "fmt": "94.1 ± 0.3"
+        },
+        "FPR@F1max": {
+          "mean": 12.8072,
+          "std": 0.5276,
+          "fmt": "12.8 ± 0.5"
+        },
+        "FNR@F1max": {
+          "mean": 7.6553,
+          "std": 0.5157,
+          "fmt": "7.7 ± 0.5"
+        },
+        "FPR@W0.2": {
+          "mean": 20.6901,
+          "std": 0.2824,
+          "fmt": "20.7 ± 0.3"
+        },
+        "FNR@W0.2": {
+          "mean": 3.0102,
+          "std": 0.1269,
+          "fmt": "3.0 ± 0.1"
+        },
+        "WeightedErr": {
+          "mean": 6.5462,
+          "std": 0.0791,
+          "fmt": "6.5 ± 0.1"
+        },
+        "FPR@95%TPR": {
+          "mean": 25.8907,
+          "std": 1.5114,
+          "fmt": "25.9 ± 1.5"
+        }
+      },
+      "FoundAD": {
+        "n_datasets": 7,
+        "datasets": [
+          "mvtec",
+          "Visa",
+          "BTAD",
+          "MPDD",
+          "SDD",
+          "DTD",
+          "part_glass"
+        ],
+        "I-AUROC": {
+          "mean": 92.8336,
+          "std": 1.315,
+          "fmt": "92.8 ± 1.3"
+        },
+        "FPR@F1max": {
+          "mean": 16.4552,
+          "std": 1.8678,
+          "fmt": "16.5 ± 1.9"
+        },
+        "FNR@F1max": {
+          "mean": 7.6639,
+          "std": 1.5461,
+          "fmt": "7.7 ± 1.5"
+        },
+        "FPR@W0.2": {
+          "mean": 25.2265,
+          "std": 1.0949,
+          "fmt": "25.2 ± 1.1"
+        },
+        "FNR@W0.2": {
+          "mean": 2.0215,
+          "std": 0.6387,
+          "fmt": "2.0 ± 0.6"
+        },
+        "WeightedErr": {
+          "mean": 6.6625,
+          "std": 0.4973,
+          "fmt": "6.7 ± 0.5"
+        },
+        "FPR@95%TPR": {
+          "mean": 24.355,
+          "std": 1.8476,
+          "fmt": "24.4 ± 1.8"
+        }
+      },
+      "CARD": {
+        "n_datasets": 7,
+        "datasets": [
+          "mvtec",
+          "Visa",
+          "BTAD",
+          "MPDD",
+          "SDD",
+          "DTD",
+          "part_glass"
+        ],
+        "I-AUROC": {
+          "mean": 95.7593,
+          "std": 0.4338,
+          "fmt": "95.8 ± 0.4"
+        },
+        "FPR@F1max": {
+          "mean": 9.8176,
+          "std": 0.9656,
+          "fmt": "9.8 ± 1.0"
+        },
+        "FNR@F1max": {
+          "mean": 6.3802,
+          "std": 0.463,
+          "fmt": "6.4 ± 0.5"
+        },
+        "FPR@W0.2": {
+          "mean": 16.6485,
+          "std": 1.7589,
+          "fmt": "16.6 ± 1.8"
+        },
+        "FNR@W0.2": {
+          "mean": 2.8422,
+          "std": 0.4388,
+          "fmt": "2.8 ± 0.4"
+        },
+        "WeightedErr": {
+          "mean": 5.6035,
+          "std": 0.4375,
+          "fmt": "5.6 ± 0.4"
+        },
+        "FPR@95%TPR": {
+          "mean": 21.9005,
+          "std": 3.5228,
+          "fmt": "21.9 ± 3.5"
+        }
+      },
+      "CARD-Lite": {
+        "n_datasets": 7,
+        "datasets": [
+          "mvtec",
+          "Visa",
+          "BTAD",
+          "MPDD",
+          "SDD",
+          "DTD",
+          "part_glass"
+        ],
+        "I-AUROC": {
+          "mean": 95.9245,
+          "std": 0.6076,
+          "fmt": "95.9 ± 0.6"
+        },
+        "FPR@F1max": {
+          "mean": 9.7504,
+          "std": 0.4009,
+          "fmt": "9.8 ± 0.4"
+        },
+        "FNR@F1max": {
+          "mean": 6.1528,
+          "std": 0.2984,
+          "fmt": "6.2 ± 0.3"
+        },
+        "FPR@W0.2": {
+          "mean": 15.8123,
+          "std": 1.6936,
+          "fmt": "15.8 ± 1.7"
+        },
+        "FNR@W0.2": {
+          "mean": 2.4583,
+          "std": 0.8576,
+          "fmt": "2.5 ± 0.9"
+        },
+        "WeightedErr": {
+          "mean": 5.1291,
+          "std": 0.412,
+          "fmt": "5.1 ± 0.4"
+        },
+        "FPR@95%TPR": {
+          "mean": 19.4572,
+          "std": 2.8883,
+          "fmt": "19.5 ± 2.9"
+        }
+      }
+    }
+  },
+  "plan_b_part_glass_cm_3seed": {
+    "1": {
+      "WinCLIP+": {
+        "I-AUROC": "91.8 ± 2.9",
+        "F1max_FP": 0.7,
+        "F1max_FN": 3.3,
+        "W0.2_FP": 1.7,
+        "W0.2_FN": 3.0,
+        "TPR95_FP": 79.3
+      },
+      "AdaptCLIP": {
+        "I-AUROC": "85.6 ± 0.9",
+        "F1max_FP": 0.3,
+        "F1max_FN": 8.3,
+        "W0.2_FP": 83.3,
+        "W0.2_FN": 0.0,
+        "TPR95_FP": 78.0
+      },
+      "AnomalyDINO": {
+        "I-AUROC": "98.2 ± 0.4",
+        "F1max_FP": 2.3,
+        "F1max_FN": 2.7,
+        "W0.2_FP": 6.0,
+        "W0.2_FN": 1.3,
+        "TPR95_FP": 12.7
+      },
+      "FoundAD": {
+        "I-AUROC": "98.1 ± 0.2",
+        "F1max_FP": 0.0,
+        "F1max_FN": 4.7,
+        "W0.2_FP": 15.7,
+        "W0.2_FN": 0.7,
+        "TPR95_FP": 11.7
+      },
+      "CARD": {
+        "I-AUROC": "98.8 ± 0.7",
+        "F1max_FP": 0.0,
+        "F1max_FN": 2.3,
+        "W0.2_FP": 5.3,
+        "W0.2_FN": 1.0,
+        "TPR95_FP": 10.7
+      },
+      "CARD-Lite": {
+        "I-AUROC": "99.3 ± 0.3",
+        "F1max_FP": 0.3,
+        "F1max_FN": 3.0,
+        "W0.2_FP": 6.0,
+        "W0.2_FN": 0.3,
+        "TPR95_FP": 5.7
+      }
+    },
+    "2": {
+      "WinCLIP+": {
+        "I-AUROC": "90.2 ± 0.4",
+        "F1max_FP": 0.7,
+        "F1max_FN": 3.0,
+        "W0.2_FP": 0.7,
+        "W0.2_FN": 3.0,
+        "TPR95_FP": 96.7
+      },
+      "AdaptCLIP": {
+        "I-AUROC": "79.2 ± 2.8",
+        "F1max_FP": 0.0,
+        "F1max_FN": 9.0,
+        "W0.2_FP": 94.0,
+        "W0.2_FN": 0.3,
+        "TPR95_FP": 86.3
+      },
+      "AnomalyDINO": {
+        "I-AUROC": "96.4 ± 0.6",
+        "F1max_FP": 0.3,
+        "F1max_FN": 4.7,
+        "W0.2_FP": 16.7,
+        "W0.2_FN": 1.0,
+        "TPR95_FP": 25.0
+      },
+      "FoundAD": {
+        "I-AUROC": "96.5 ± 1.2",
+        "F1max_FP": 0.3,
+        "F1max_FN": 4.0,
+        "W0.2_FP": 19.0,
+        "W0.2_FN": 1.0,
+        "TPR95_FP": 19.0
+      },
+      "CARD": {
+        "I-AUROC": "94.9 ± 1.6",
+        "F1max_FP": 0.0,
+        "F1max_FN": 4.7,
+        "W0.2_FP": 25.3,
+        "W0.2_FN": 1.3,
+        "TPR95_FP": 34.0
+      },
+      "CARD-Lite": {
+        "I-AUROC": "94.7 ± 1.8",
+        "F1max_FP": 0.0,
+        "F1max_FN": 4.7,
+        "W0.2_FP": 23.3,
+        "W0.2_FN": 1.3,
+        "TPR95_FP": 35.0
+      }
+    },
+    "4": {
+      "WinCLIP+": {
+        "I-AUROC": "90.3 ± 0.5",
+        "F1max_FP": 0.0,
+        "F1max_FN": 3.3,
+        "W0.2_FP": 2.0,
+        "W0.2_FN": 3.0,
+        "TPR95_FP": 95.0
+      },
+      "AdaptCLIP": {
+        "I-AUROC": "84.3 ± 3.3",
+        "F1max_FP": 0.3,
+        "F1max_FN": 8.7,
+        "W0.2_FP": 80.3,
+        "W0.2_FN": 0.7,
+        "TPR95_FP": 76.0
+      },
+      "AnomalyDINO": {
+        "I-AUROC": "96.4 ± 0.5",
+        "F1max_FP": 0.3,
+        "F1max_FN": 4.7,
+        "W0.2_FP": 12.7,
+        "W0.2_FN": 1.7,
+        "TPR95_FP": 27.3
+      },
+      "FoundAD": {
+        "I-AUROC": "96.6 ± 1.2",
+        "F1max_FP": 0.0,
+        "F1max_FN": 4.0,
+        "W0.2_FP": 20.7,
+        "W0.2_FN": 0.7,
+        "TPR95_FP": 16.7
+      },
+      "CARD": {
+        "I-AUROC": "94.5 ± 1.8",
+        "F1max_FP": 0.0,
+        "F1max_FN": 4.0,
+        "W0.2_FP": 10.7,
+        "W0.2_FN": 2.3,
+        "TPR95_FP": 50.0
+      },
+      "CARD-Lite": {
+        "I-AUROC": "95.4 ± 2.0",
+        "F1max_FP": 0.0,
+        "F1max_FN": 4.0,
+        "W0.2_FP": 13.7,
+        "W0.2_FN": 1.7,
+        "TPR95_FP": 37.3
+      }
+    }
+  }
+}

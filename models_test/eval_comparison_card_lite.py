@@ -577,20 +577,26 @@ def write_7ds_summary(datasets: list[str], shots: list[int], out_root: Path):
             avg_m["6-Mean"] = round(float(np.mean([avg_m[m] for m in METRICS_ORDER])), 2)
             card_macro[k] = avg_m
 
+    is_full_7ds = list(datasets) == SEVEN_DATASETS
+    stem = "card_lite_7ds_summary" if is_full_7ds else f"card_lite_{'_'.join(datasets)}_summary"
+    csv_path = out_root / f"{stem}.csv"
+    md_path = out_root / f"{stem}.md"
+
     fields = ["shot", "dataset"] + METRICS_ORDER + ["6-Mean"]
-    with open(out_root / "card_lite_7ds_summary.csv", "w", encoding="utf-8", newline="") as f:
+    with open(csv_path, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
 
     ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    title_scope = "七数据集" if is_full_7ds else f"自定义数据集（{', '.join(datasets)}）"
     md = [
-        "# CARD-Lite 七数据集 × 三随机种子（seed = 10/20/30）完整对比汇总",
+        f"# CARD-Lite {title_scope} × 三随机种子（seed = 10/20/30）完整对比汇总",
         "",
         f"- 更新时间：`{ts}`",
         r"- 配置：单权重 `P14`（无 `O15`）+ 冻结 `DINOv2 ViT-L/14-reg4` + `D4` + `HFlip`（$w_{i,\text{Lite}}=0.35, w_p=0.20$）",
         "",
-        "## 一、七数据集宏平均对比（CARD-Lite vs CARD）",
+        f"## 一、{title_scope}宏平均对比（CARD-Lite vs CARD）",
         "",
         "| Shot | 方法 | I-AUROC | I-AP | I-F1max | P-AUROC | P-AP | P-F1max | 六项均值 |",
         "| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
@@ -620,8 +626,8 @@ def write_7ds_summary(datasets: list[str], shots: list[int], out_root: Path):
             f"| {r['shot']}-shot | {r['dataset']} | {r['I-AUROC']} | {r['I-AP']} | {r['I-F1max']} | "
             f"{r['P-AUROC']} | {r['P-AP']} | {r['P-F1max']} | {r['6-Mean']:.2f} |"
         )
-    (out_root / "card_lite_7ds_summary.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print(f"\nSaved CARD-Lite 7-dataset summary:\n  - {out_root / 'card_lite_7ds_summary.csv'}\n  - {out_root / 'card_lite_7ds_summary.md'}")
+    md_path.write_text("\n".join(md) + "\n", encoding="utf-8")
+    print(f"\nSaved CARD-Lite summary:\n  - {csv_path}\n  - {md_path}")
 
 
 def run_orchestrator(args):
