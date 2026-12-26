@@ -150,12 +150,17 @@ def predict_batch(bundle, batch, paths, cm, dm, presets, lite, parts):
             dest[preset].append((restored[0] + restored[1]) * .5)
 
 
-def predict_category(bundle, data, items, refs, presets, transform, lite):
-    """Reuse both encoders across reference seeds and DINO presets; restore flips before averaging."""
+def encode_category_refs(bundle, data, refs, transform):
+    """Keep Z's first-seen order and reference batch boundaries across output groups."""
     ref_views = v.resolve_ref_views('d4')
     unique = list(dict.fromkeys(p for paths in refs.values() for p in paths))
-    enc = v.encode_unique_refs_dual(bundle, str(data), unique, transform, ref_views, 8)
-    cm, dm = v.assemble_combo_memories(refs, *enc, len(ref_views), 4, len(bundle.dino_layers))
+    return v.encode_unique_refs_dual(bundle, str(data), unique, transform, ref_views, 8)
+
+
+def predict_category(bundle, data, items, refs, presets, transform, lite, *, encoded_refs=None):
+    """Reuse both encoders across reference seeds and DINO presets; restore flips before averaging."""
+    enc = encoded_refs if encoded_refs is not None else encode_category_refs(bundle, data, refs, transform)
+    cm, dm = v.assemble_combo_memories(refs, *enc, len(v.resolve_ref_views('d4')), 4, len(bundle.dino_layers))
     del enc
     parts = {s: {k: [] for k in ('clip', 'score', 'lite', *presets)} for s in refs}
     for offset in range(0, len(items), 8):
