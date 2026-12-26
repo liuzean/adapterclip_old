@@ -1058,6 +1058,12 @@ def write_summary_tables(out_root: Path, algorithms: list[str], datasets: list[s
                     drow[f"{m}_std"] = d_data["std"][m]
                 csv_rows.append(drow)
 
+    is_full_7ds = list(datasets) == SEVEN_DATASETS
+    stem = "error_rates_3seed_summary" if is_full_7ds else f"error_rates_3seed_{'_'.join(datasets)}_summary"
+    json_path = out_root / f"{stem}.json"
+    csv_path = out_root / f"{stem}.csv"
+    md_path = out_root / f"{stem}.md"
+
     # Save JSON
     json_payload = {
         "updated_at": ts,
@@ -1067,20 +1073,21 @@ def write_summary_tables(out_root: Path, algorithms: list[str], datasets: list[s
         "seeds": seeds,
         "macro_summary": macro_summary,
     }
-    (out_root / "error_rates_3seed_summary.json").write_text(
+    json_path.write_text(
         json.dumps(json_payload, indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
     # Save CSV
     fields = ["shot", "scope", "algorithm"] + METRICS_ORDER + [f"{m}_mean" for m in METRICS_ORDER] + [f"{m}_std" for m in METRICS_ORDER]
-    with open(out_root / "error_rates_3seed_summary.csv", "w", encoding="utf-8", newline="") as f:
+    with open(csv_path, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
         w.writerows(csv_rows)
 
     # Save Markdown
+    scope_label = "七数据集" if is_full_7ds else f"自定义数据集（{', '.join(datasets)}）"
     md = [
-        "# 六对比算法 × 七数据集 × 三随机种子（10/20/30）误检率（FPR）与漏检率（FNR）完整汇总",
+        f"# 六对比算法 × {scope_label} × 三随机种子（10/20/30）误检率（FPR）与漏检率（FNR）完整汇总",
         "",
         f"- 更新时间：`{ts}`",
         f"- 数据集（{len(datasets)} 个）：`{', '.join(datasets)}`",
@@ -1153,12 +1160,12 @@ def write_summary_tables(out_root: Path, algorithms: list[str], datasets: list[s
                     f"{ms['FNR@F1max']} | {ms['WeightedErr']} | {ms['FPR@95%TPR']} |"
                 )
 
-    (out_root / "error_rates_3seed_summary.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    md_path.write_text("\n".join(md) + "\n", encoding="utf-8")
     print(
         f"\nSaved Plan B error-rate summary:\n"
-        f"  - {out_root / 'error_rates_3seed_summary.md'}\n"
-        f"  - {out_root / 'error_rates_3seed_summary.csv'}\n"
-        f"  - {out_root / 'error_rates_3seed_summary.json'}",
+        f"  - {md_path}\n"
+        f"  - {csv_path}\n"
+        f"  - {json_path}",
         flush=True,
     )
 
